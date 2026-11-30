@@ -1,0 +1,478 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Fasilitas & Peta Operasi | PPRL Admin CMS</title>
+  
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Outfit:wght@600;700;800&display=swap" rel="stylesheet">
+  
+  <link rel="stylesheet" th:href="@{/css/admin.css}" href="/css/admin.css">
+  <link rel="icon" type="image/png" th:href="@{/assets/logo_cropped.png}">
+  <style>
+    .specs-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 0.75rem;
+      background: #f8fafc;
+      padding: 0.85rem;
+      border-radius: 8px;
+      border: 1px solid #e2e8f0;
+    }
+    .spec-block {
+      background: #ffffff;
+      padding: 0.65rem;
+      border-radius: 6px;
+      border: 1px solid #cbd5e1;
+    }
+    .embed-preview-wrapper {
+      margin-top: 0.5rem;
+      border-radius: 8px;
+      overflow: hidden;
+      border: 1px solid #cbd5e1;
+      height: 180px;
+      background: #0f172a;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .embed-preview-wrapper iframe {
+      width: 100%;
+      height: 100%;
+      border: none;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Sidebar -->
+  <aside th:replace="~{fragments/admin-sidebar :: sidebar('facilities')}"></aside>
+
+  <!-- Main Content Area -->
+  <main class="admin-main">
+    
+    <!-- Top Bar -->
+    <header class="admin-topbar">
+      <div class="topbar-title-group">
+        <button type="button" class="admin-mobile-toggle" onclick="openAdminSidebar()" aria-label="Buka Menu Navigasi">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><line x1="3" y1="6" x2="21" y2="6"></line><line x1="3" y1="12" x2="21" y2="12"></line><line x1="3" y1="18" x2="21" y2="18"></line></svg>
+        </button>
+        <div class="topbar-title-wrapper">
+          <h1 class="page-title">Fasilitas & Peta Operasi</h1>
+          <p class="page-subtitle">Kelola tab wilayah kerja, fasilitas hulu migas, dan pin point interaktif Google Maps</p>
+        </div>
+      </div>
+
+      <div class="topbar-actions">
+        <button type="button" class="btn-primary" onclick="openAddModal()">
+          <span>+ Tambah Fasilitas / Lokasi</span>
+        </button>
+      </div>
+    </header>
+
+    <div class="admin-content">
+
+      <!-- Flash Feedback Messages -->
+      <div th:if="${successMessage}" class="alert-box alert-success" style="padding:0.85rem 1.25rem; border-radius:10px; background:#dcfce7; border:1px solid #86efac; color:#15803d; margin-bottom:1.5rem; font-weight:600; display:flex; align-items:center; gap:0.5rem;">
+        ✓ <span th:text="${successMessage}"></span>
+      </div>
+
+      <!-- Table Card -->
+      <div class="card">
+        <div class="card-header">
+          <h2 class="card-title">Daftar Fasilitas & Lokasi Wilayah Kerja</h2>
+          <span style="font-size:0.85rem; color:#64748b;" th:text="${facilities.size()} + ' Lokasi Terdaftar'">3 Terdaftar</span>
+        </div>
+        <div class="card-body p-0">
+          <div class="table-responsive">
+            <table class="admin-table facilities-table">
+              <thead>
+                <tr>
+                  <th style="width:140px;">Tab & Slug</th>
+                  <th>Judul Wilayah & Deskripsi (ID / EN)</th>
+                  <th style="width:200px;">Peta & Pin Point</th>
+                  <th style="width:70px; text-align:center;">Urutan</th>
+                  <th style="width:100px;">Status</th>
+                  <th style="text-align:right; width:160px;">Aksi</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr th:if="${facilities.empty}">
+                  <td colspan="6" style="text-align:center; padding:2.5rem; color:#94a3b8;">
+                    Belum ada data fasilitas. Klik tombol "+ Tambah Fasilitas / Lokasi" di atas untuk menambahkan.
+                  </td>
+                </tr>
+                <tr th:each="f : ${facilities}">
+                  <td>
+                    <div style="font-weight:700; color:#0f172a; font-size:0.95rem; margin-bottom:0.15rem;" th:text="${f.tabTitleId}">
+                      Blok Pasir
+                    </div>
+                    <code style="font-size:0.75rem; background:#f1f5f9; padding:0.15rem 0.4rem; border-radius:4px; color:#0369a1;" th:text="${f.tabKey}">tab-blok-pasir</code>
+                  </td>
+                  <td>
+                    <div style="font-weight:700; color:#007a3d; font-size:0.95rem; margin-bottom:0.25rem;" th:text="${f.headingId}">
+                      Blok Pasir (PSC Concession)
+                    </div>
+                    <div style="font-size:0.85rem; color:#334155; line-height:1.4; display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden; margin-bottom:0.2rem;" th:text="${f.descriptionId}">
+                      Deskripsi fasilitas operasional...
+                    </div>
+                    <div style="font-size:0.78rem; color:#64748b; font-style:italic; display:-webkit-box; -webkit-line-clamp:1; -webkit-box-orient:vertical; overflow:hidden;" th:text="${f.descriptionEn}">
+                      English description...
+                    </div>
+                  </td>
+                  <td>
+                    <div style="font-size:0.85rem; font-weight:700; color:#0f172a;" th:text="${f.mapPinLabel}">
+                      BLOK PASIR (KALTIM)
+                    </div>
+                    <div style="margin-top:0.25rem;">
+                      <span th:if="${f.cleanMapEmbedUrl != null}" class="badge" style="background:#ecfdf5; color:#059669; border:1px solid #a7f3d0; font-size:0.72rem; padding:0.15rem 0.45rem;">
+                        🗺️ Google Maps Embed
+                      </span>
+                      <span th:if="${f.cleanMapEmbedUrl == null}" class="badge" style="background:#f1f5f9; color:#64748b; border:1px solid #cbd5e1; font-size:0.72rem; padding:0.15rem 0.45rem;">
+                        📍 Radar Pulse Mock
+                      </span>
+                    </div>
+                  </td>
+                  <td style="text-align:center; font-weight:700; color:#475569;" th:text="${f.sortOrder}">
+                    1
+                  </td>
+                  <td>
+                    <form th:action="@{/admin/facilities/toggle/{id}(id=${f.id})}" method="post" style="display:inline;">
+                      <button type="submit" class="badge" th:classappend="${f.active} ? 'badge-published' : 'badge-draft'" style="border:none; cursor:pointer;" title="Klik untuk ubah status tayang">
+                        <span th:text="${f.active} ? '● Aktif' : '○ Nonaktif'"></span>
+                      </button>
+                    </form>
+                  </td>
+                  <td style="text-align:right; white-space:nowrap;">
+                    <button type="button" class="btn-secondary" style="padding:0.35rem 0.65rem; font-size:0.8rem; margin-right:0.3rem;"
+                            th:data-id="${f.id}"
+                            th:data-tab-key="${f.tabKey}"
+                            th:data-tab-title-id="${f.tabTitleId}"
+                            th:data-tab-title-en="${f.tabTitleEn}"
+                            th:data-heading-id="${f.headingId}"
+                            th:data-heading-en="${f.headingEn}"
+                            th:data-desc-id="${f.descriptionId}"
+                            th:data-desc-en="${f.descriptionEn}"
+                            th:data-map-title="${f.mapCardTitle}"
+                            th:data-map-pill="${f.mapStatusPill}"
+                            th:data-map-pin="${f.mapPinLabel}"
+                            th:data-map-url="${f.mapEmbedUrl}"
+                            th:data-sort="${f.sortOrder}"
+                            th:data-active="${f.active}"
+                            th:data-spec1-lid="${f.spec1LabelId}"
+                            th:data-spec1-vid="${f.spec1ValueId}"
+                            th:data-spec1-len="${f.spec1LabelEn}"
+                            th:data-spec1-ven="${f.spec1ValueEn}"
+                            th:data-spec2-lid="${f.spec2LabelId}"
+                            th:data-spec2-vid="${f.spec2ValueId}"
+                            th:data-spec2-len="${f.spec2LabelEn}"
+                            th:data-spec2-ven="${f.spec2ValueEn}"
+                            th:data-spec3-lid="${f.spec3LabelId}"
+                            th:data-spec3-vid="${f.spec3ValueId}"
+                            th:data-spec3-len="${f.spec3LabelEn}"
+                            th:data-spec3-ven="${f.spec3ValueEn}"
+                            th:data-spec4-lid="${f.spec4LabelId}"
+                            th:data-spec4-vid="${f.spec4ValueId}"
+                            th:data-spec4-len="${f.spec4LabelEn}"
+                            th:data-spec4-ven="${f.spec4ValueEn}"
+                            onclick="openEditModal(this)">
+                      Edit
+                    </button>
+                    <form th:action="@{/admin/facilities/delete/{id}(id=${f.id})}" method="post" style="display:inline;" onsubmit="return confirm('Apakah Anda yakin ingin menghapus fasilitas ini?');">
+                      <button type="submit" class="btn-secondary" style="padding:0.35rem 0.65rem; font-size:0.8rem; color:#b91c1c; border-color:#fca5a5;">
+                        Hapus
+                      </button>
+                    </form>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </main>
+
+  <!-- Modal Add/Edit Operational Facility -->
+  <div id="facilityModal" class="admin-modal-backdrop">
+    <div class="admin-modal-content" style="max-width:760px; max-height:90vh; overflow-y:auto;">
+      <div class="admin-modal-header">
+        <h3 id="modalTitle" class="admin-modal-title">Tambah Fasilitas / Lokasi</h3>
+        <button type="button" class="admin-modal-close" onclick="closeModal()">✕</button>
+      </div>
+      <form th:action="@{/admin/facilities/save}" method="post">
+        <input type="hidden" id="facId" name="id">
+        <div class="admin-modal-body" style="display:flex; flex-direction:column; gap:1.15rem;">
+          
+          <!-- Tab Navigation Identifiers -->
+          <div style="display:grid; grid-template-columns:1fr 1fr 1fr; gap:0.85rem;">
+            <div class="form-group" style="margin-bottom:0;">
+              <label class="form-label">Tab Slug / ID *</label>
+              <input type="text" id="facTabKey" name="tabKey" class="form-input" placeholder="contoh: tab-blok-pasir" required>
+            </div>
+            <div class="form-group" style="margin-bottom:0;">
+              <label class="form-label">Nama Tab (ID) *</label>
+              <input type="text" id="facTabTitleId" name="tabTitleId" class="form-input" placeholder="Blok Pasir Overview" required>
+            </div>
+            <div class="form-group" style="margin-bottom:0;">
+              <label class="form-label">Nama Tab (EN) *</label>
+              <input type="text" id="facTabTitleEn" name="tabTitleEn" class="form-input" placeholder="Pasir Block Overview" required>
+            </div>
+          </div>
+
+          <!-- Section Headings -->
+          <div style="display:grid; grid-template-columns:1fr 1fr; gap:0.85rem;">
+            <div class="form-group" style="margin-bottom:0;">
+              <label class="form-label">Judul Utama (ID) *</label>
+              <input type="text" id="facHeadingId" name="headingId" class="form-input" placeholder="Blok Pasir (PSC Concession)" required>
+            </div>
+            <div class="form-group" style="margin-bottom:0;">
+              <label class="form-label">Judul Utama (EN) *</label>
+              <input type="text" id="facHeadingEn" name="headingEn" class="form-input" placeholder="Pasir Block (PSC Concession)" required>
+            </div>
+          </div>
+
+          <!-- Descriptions -->
+          <div class="form-group" style="margin-bottom:0;">
+            <label class="form-label">Deskripsi Operasi (Bahasa Indonesia) *</label>
+            <textarea id="facDescId" name="descriptionId" class="form-input" rows="3" placeholder="Uraikan detail operasional fasilitas, letak geografis konsesi, atau status pengembangan..." required></textarea>
+          </div>
+
+          <div class="form-group" style="margin-bottom:0;">
+            <label class="form-label">Deskripsi Operasi (English) *</label>
+            <textarea id="facDescEn" name="descriptionEn" class="form-input" rows="3" placeholder="Describe field operations, reservoir characteristics, or concession credentials..." required></textarea>
+          </div>
+
+          <!-- Google Maps & Pin Point Section -->
+          <div style="background:#f8fafc; border:1px solid #cbd5e1; border-radius:8px; padding:1rem;">
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:0.75rem;">
+              <div style="font-weight:700; color:#0f172a; font-size:0.95rem; display:flex; align-items:center; gap:0.4rem;">
+                <span>🗺️ Integrasi Google Maps & Pin Point</span>
+              </div>
+              <span style="font-size:0.75rem; background:#dcfce7; color:#15803d; padding:0.2rem 0.5rem; border-radius:4px; font-weight:600;">Gratis / Tanpa API Key</span>
+            </div>
+
+            <p style="font-size:0.82rem; color:#475569; margin-bottom:0.75rem; line-height:1.45;">
+              <strong>Cara Mendapatkan Link Peta:</strong> Buka Google Maps di browser &gt; Cari lokasi fasilitas Anda &gt; Klik <strong>Bagikan (Share)</strong> &gt; Pilih <strong>Sematkan Peta (Embed a map)</strong> &gt; Salin kode iframe atau URL-nya lalu tempel di kolom bawah ini. Sistem otomatis membersihkan kodenya.
+            </p>
+
+            <div class="form-group" style="margin-bottom:0.75rem;">
+              <label class="form-label">Google Maps Embed URL atau Kode &lt;iframe&gt;</label>
+              <input type="text" id="facMapUrl" name="mapEmbedUrl" class="form-input" placeholder="https://www.google.com/maps/embed?pb=... atau tempel seluruh kode <iframe>" oninput="updateMapPreview(this.value)">
+            </div>
+
+            <!-- Live Map Preview Box -->
+            <div id="mapPreviewBox" class="embed-preview-wrapper">
+              <span id="mapPreviewPlaceholder" style="color:#94a3b8; font-size:0.85rem; text-align:center; padding:1rem;">
+                📍 Masukkan URL Google Maps di atas untuk melihat preview langsung peta di sini.<br><small style="color:#64748b;">(Jika dikosongkan, halaman depan akan menampilkan radar pin point gelap visual)</small>
+              </span>
+              <iframe id="mapPreviewIframe" src="" style="display:none;" loading="lazy"></iframe>
+            </div>
+
+            <div style="display:grid; grid-template-columns:1fr 1fr 1fr; gap:0.85rem; margin-top:0.85rem;">
+              <div class="form-group" style="margin-bottom:0;">
+                <label class="form-label">Judul Kartu Peta</label>
+                <input type="text" id="facMapTitle" name="mapCardTitle" class="form-input" placeholder="Koordinat Operasional">
+              </div>
+              <div class="form-group" style="margin-bottom:0;">
+                <label class="form-label">Status Badge Peta</label>
+                <input type="text" id="facMapPill" name="mapStatusPill" class="form-input" placeholder="● ACTIVE PRODUCING">
+              </div>
+              <div class="form-group" style="margin-bottom:0;">
+                <label class="form-label">Label Pin Point</label>
+                <input type="text" id="facMapPin" name="mapPinLabel" class="form-input" placeholder="BLOK PASIR (KALTIM)">
+              </div>
+            </div>
+          </div>
+
+          <!-- 4 Technical Specifications (Optional) -->
+          <div>
+            <label class="form-label" style="font-weight:700; margin-bottom:0.4rem;">Spesifikasi Teknis Operasi (4 Item)</label>
+            <div class="specs-grid">
+              
+              <!-- Spec 1 -->
+              <div class="spec-block">
+                <span style="font-size:0.75rem; font-weight:700; color:#007a3d;">Spesifikasi 1</span>
+                <input type="text" id="facSpec1Lid" name="spec1LabelId" class="form-input" placeholder="Label ID: Lokasi Administratif" style="margin:0.25rem 0; font-size:0.82rem; padding:0.4rem;">
+                <input type="text" id="facSpec1Vid" name="spec1ValueId" class="form-input" placeholder="Nilai ID: Kab. Paser, Kaltim" style="margin-bottom:0.25rem; font-size:0.82rem; padding:0.4rem;">
+                <input type="text" id="facSpec1Len" name="spec1LabelEn" class="form-input" placeholder="Label EN: Admin Location" style="margin-bottom:0.25rem; font-size:0.82rem; padding:0.4rem;">
+                <input type="text" id="facSpec1Ven" name="spec1ValueEn" class="form-input" placeholder="Nilai EN: Paser Regency" style="font-size:0.82rem; padding:0.4rem;">
+              </div>
+
+              <!-- Spec 2 -->
+              <div class="spec-block">
+                <span style="font-size:0.75rem; font-weight:700; color:#007a3d;">Spesifikasi 2</span>
+                <input type="text" id="facSpec2Lid" name="spec2LabelId" class="form-input" placeholder="Label ID: Status Kontrak" style="margin:0.25rem 0; font-size:0.82rem; padding:0.4rem;">
+                <input type="text" id="facSpec2Vid" name="spec2ValueId" class="form-input" placeholder="Nilai ID: PSC Aktif" style="margin-bottom:0.25rem; font-size:0.82rem; padding:0.4rem;">
+                <input type="text" id="facSpec2Len" name="spec2LabelEn" class="form-input" placeholder="Label EN: Contract Status" style="margin-bottom:0.25rem; font-size:0.82rem; padding:0.4rem;">
+                <input type="text" id="facSpec2Ven" name="spec2ValueEn" class="form-input" placeholder="Nilai EN: Active PSC" style="font-size:0.82rem; padding:0.4rem;">
+              </div>
+
+              <!-- Spec 3 -->
+              <div class="spec-block">
+                <span style="font-size:0.75rem; font-weight:700; color:#007a3d;">Spesifikasi 3</span>
+                <input type="text" id="facSpec3Lid" name="spec3LabelId" class="form-input" placeholder="Label ID: Tipe Hidrokarbon" style="margin:0.25rem 0; font-size:0.82rem; padding:0.4rem;">
+                <input type="text" id="facSpec3Vid" name="spec3ValueId" class="form-input" placeholder="Nilai ID: Light Sweet Crude" style="margin-bottom:0.25rem; font-size:0.82rem; padding:0.4rem;">
+                <input type="text" id="facSpec3Len" name="spec3LabelEn" class="form-input" placeholder="Label EN: Hydrocarbon Type" style="margin-bottom:0.25rem; font-size:0.82rem; padding:0.4rem;">
+                <input type="text" id="facSpec3Ven" name="spec3ValueEn" class="form-input" placeholder="Nilai EN: Light Sweet Crude" style="font-size:0.82rem; padding:0.4rem;">
+              </div>
+
+              <!-- Spec 4 -->
+              <div class="spec-block">
+                <span style="font-size:0.75rem; font-weight:700; color:#007a3d;">Spesifikasi 4</span>
+                <input type="text" id="facSpec4Lid" name="spec4LabelId" class="form-input" placeholder="Label ID: Fokus Saat Ini" style="margin:0.25rem 0; font-size:0.82rem; padding:0.4rem;">
+                <input type="text" id="facSpec4Vid" name="spec4ValueId" class="form-input" placeholder="Nilai ID: Optimasi Lifting" style="margin-bottom:0.25rem; font-size:0.82rem; padding:0.4rem;">
+                <input type="text" id="facSpec4Len" name="spec4LabelEn" class="form-input" placeholder="Label EN: Current Focus" style="margin-bottom:0.25rem; font-size:0.82rem; padding:0.4rem;">
+                <input type="text" id="facSpec4Ven" name="spec4ValueEn" class="form-input" placeholder="Nilai EN: Lifting Optimization" style="font-size:0.82rem; padding:0.4rem;">
+              </div>
+
+            </div>
+          </div>
+
+          <!-- Sort Order & Active Status -->
+          <div style="display:grid; grid-template-columns:1fr 1fr; gap:0.85rem; align-items:center;">
+            <div class="form-group" style="margin-bottom:0;">
+              <label class="form-label">Urutan Tampil (Sort Order)</label>
+              <input type="number" id="facSortOrder" name="sortOrder" class="form-input" value="1">
+            </div>
+            <div class="form-group" style="margin-bottom:0; padding-top:1.5rem;">
+              <label style="display:flex; align-items:center; gap:0.5rem; font-size:0.9rem; font-weight:600; cursor:pointer;">
+                <input type="checkbox" id="facActive" name="active" value="true" checked style="width:18px; height:18px; accent-color:#007a3d;">
+                <span>Aktifkan & Tampilkan di Website Publik</span>
+              </label>
+            </div>
+          </div>
+
+        </div>
+        <div class="admin-modal-footer">
+          <button type="button" class="btn-secondary" onclick="closeModal()">Batal</button>
+          <button type="submit" class="btn-primary">Simpan Fasilitas & Peta</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script>
+    const modal = document.getElementById('facilityModal');
+    const modalTitle = document.getElementById('modalTitle');
+    const previewBox = document.getElementById('mapPreviewBox');
+    const previewIframe = document.getElementById('mapPreviewIframe');
+    const previewPlaceholder = document.getElementById('mapPreviewPlaceholder');
+
+    function cleanEmbedUrl(raw) {
+      if (!raw) return '';
+      raw = raw.trim();
+      if (raw.toLowerCase().startsWith('<iframe')) {
+        const match = raw.match(/src=["']([^"']+)["']/i);
+        if (match && match[1]) {
+          return match[1];
+        }
+      }
+      return raw;
+    }
+
+    function updateMapPreview(url) {
+      const cleanUrl = cleanEmbedUrl(url);
+      if (cleanUrl && cleanUrl.startsWith('http')) {
+        previewIframe.src = cleanUrl;
+        previewIframe.style.display = 'block';
+        previewPlaceholder.style.display = 'none';
+      } else {
+        previewIframe.src = '';
+        previewIframe.style.display = 'none';
+        previewPlaceholder.style.display = 'block';
+      }
+    }
+
+    function openAddModal() {
+      modalTitle.innerText = 'Tambah Fasilitas / Lokasi Baru';
+      document.getElementById('facId').value = '';
+      document.getElementById('facTabKey').value = 'tab-' + Date.now().toString().slice(-4);
+      document.getElementById('facTabTitleId').value = '';
+      document.getElementById('facTabTitleEn').value = '';
+      document.getElementById('facHeadingId').value = '';
+      document.getElementById('facHeadingEn').value = '';
+      document.getElementById('facDescId').value = '';
+      document.getElementById('facDescEn').value = '';
+      document.getElementById('facMapTitle').value = 'Koordinat Operasional';
+      document.getElementById('facMapPill').value = '● ACTIVE PRODUCING';
+      document.getElementById('facMapPin').value = '';
+      document.getElementById('facMapUrl').value = '';
+      document.getElementById('facSortOrder').value = '1';
+      document.getElementById('facActive').checked = true;
+
+      // Specs
+      document.getElementById('facSpec1Lid').value = ''; document.getElementById('facSpec1Vid').value = '';
+      document.getElementById('facSpec1Len').value = ''; document.getElementById('facSpec1Ven').value = '';
+      document.getElementById('facSpec2Lid').value = ''; document.getElementById('facSpec2Vid').value = '';
+      document.getElementById('facSpec2Len').value = ''; document.getElementById('facSpec2Ven').value = '';
+      document.getElementById('facSpec3Lid').value = ''; document.getElementById('facSpec3Vid').value = '';
+      document.getElementById('facSpec3Len').value = ''; document.getElementById('facSpec3Ven').value = '';
+      document.getElementById('facSpec4Lid').value = ''; document.getElementById('facSpec4Vid').value = '';
+      document.getElementById('facSpec4Len').value = ''; document.getElementById('facSpec4Ven').value = '';
+
+      updateMapPreview('');
+      document.getElementById('facilityModal').classList.add('active');
+    }
+
+    function openEditModal(btn) {
+      modalTitle.innerText = 'Edit Fasilitas & Peta Lokasi';
+      document.getElementById('facId').value = btn.getAttribute('data-id');
+      document.getElementById('facTabKey').value = btn.getAttribute('data-tab-key') || '';
+      document.getElementById('facTabTitleId').value = btn.getAttribute('data-tab-title-id') || '';
+      document.getElementById('facTabTitleEn').value = btn.getAttribute('data-tab-title-en') || '';
+      document.getElementById('facHeadingId').value = btn.getAttribute('data-heading-id') || '';
+      document.getElementById('facHeadingEn').value = btn.getAttribute('data-heading-en') || '';
+      document.getElementById('facDescId').value = btn.getAttribute('data-desc-id') || '';
+      document.getElementById('facDescEn').value = btn.getAttribute('data-desc-en') || '';
+      document.getElementById('facMapTitle').value = btn.getAttribute('data-map-title') || 'Koordinat Operasional';
+      document.getElementById('facMapPill').value = btn.getAttribute('data-map-pill') || '● ACTIVE PRODUCING';
+      document.getElementById('facMapPin').value = btn.getAttribute('data-map-pin') || '';
+      
+      const mapUrl = btn.getAttribute('data-map-url') || '';
+      document.getElementById('facMapUrl').value = mapUrl;
+      updateMapPreview(mapUrl);
+
+      document.getElementById('facSortOrder').value = btn.getAttribute('data-sort') || '1';
+      document.getElementById('facActive').checked = btn.getAttribute('data-active') === 'true';
+
+      // Specs
+      document.getElementById('facSpec1Lid').value = btn.getAttribute('data-spec1-lid') || '';
+      document.getElementById('facSpec1Vid').value = btn.getAttribute('data-spec1-vid') || '';
+      document.getElementById('facSpec1Len').value = btn.getAttribute('data-spec1-len') || '';
+      document.getElementById('facSpec1Ven').value = btn.getAttribute('data-spec1-ven') || '';
+
+      document.getElementById('facSpec2Lid').value = btn.getAttribute('data-spec2-lid') || '';
+      document.getElementById('facSpec2Vid').value = btn.getAttribute('data-spec2-vid') || '';
+      document.getElementById('facSpec2Len').value = btn.getAttribute('data-spec2-len') || '';
+      document.getElementById('facSpec2Ven').value = btn.getAttribute('data-spec2-ven') || '';
+
+      document.getElementById('facSpec3Lid').value = btn.getAttribute('data-spec3-lid') || '';
+      document.getElementById('facSpec3Vid').value = btn.getAttribute('data-spec3-vid') || '';
+      document.getElementById('facSpec3Len').value = btn.getAttribute('data-spec3-len') || '';
+      document.getElementById('facSpec3Ven').value = btn.getAttribute('data-spec3-ven') || '';
+
+      document.getElementById('facSpec4Lid').value = btn.getAttribute('data-spec4-lid') || '';
+      document.getElementById('facSpec4Vid').value = btn.getAttribute('data-spec4-vid') || '';
+      document.getElementById('facSpec4Len').value = btn.getAttribute('data-spec4-len') || '';
+      document.getElementById('facSpec4Ven').value = btn.getAttribute('data-spec4-ven') || '';
+
+      document.getElementById('facilityModal').classList.add('active');
+    }
+
+    function closeModal() {
+      document.getElementById('facilityModal').classList.remove('active');
+    }
+
+    document.getElementById('facilityModal').addEventListener('click', function(e) {
+      if (e.target === this) {
+        closeModal();
+      }
+    });
+  </script>
+
+</body>
+</html>

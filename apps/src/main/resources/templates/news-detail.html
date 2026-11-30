@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" th:lang="${#locale.language}">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title th:text="${#locale.language == 'en' ? article.titleEn : article.titleId} + ' | PPRL'">Detail Berita | PPRL</title>
+
+  <!-- Google Fonts: Outfit & Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@500;600;700;800&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" th:href="@{/css/style.css}" href="/css/style.css">
+  <link rel="icon" type="image/png" th:href="@{/assets/logo_cropped.png}">
+</head>
+<body>
+
+  <!-- Topbar Fragment -->
+  <aside th:replace="~{fragments/header :: topbar}"></aside>
+
+  <!-- Sticky Navbar Fragment -->
+  <header th:replace="~{fragments/header :: navbar}"></header>
+
+  <!-- Article Container -->
+  <main class="section-padding" style="background:#f8fafc; min-height:80vh;">
+    <div class="container" style="max-width:1100px;">
+      
+      <!-- Breadcrumb -->
+      <nav aria-label="breadcrumb" style="margin-bottom:1.5rem; font-size:0.85rem; color:#64748b;">
+        <a th:href="@{/}" style="color:var(--pprl-green-forest); text-decoration:none;">Beranda</a> / 
+        <a th:href="@{/#news}" style="color:var(--pprl-green-forest); text-decoration:none;">Berita & Media</a> / 
+        <span th:text="${#locale.language == 'en' ? article.titleEn : article.titleId}">Judul Berita</span>
+      </nav>
+
+      <div class="news-detail-layout">
+        
+        <!-- Main Article -->
+        <article style="background:#ffffff; border:1px solid #e2e8f0; border-radius:12px; padding:2.5rem; box-shadow:var(--shadow-sm);">
+          
+          <div style="margin-bottom:1rem; display:flex; gap:0.75rem; align-items:center;">
+            <span class="news-badge" 
+                  th:classappend="${article.category == 'Operasional'} ? 'badge-red' : 'badge-green'"
+                  th:text="${article.category}">Operasional</span>
+            <span style="font-size:0.85rem; color:#64748b;" th:text="${#temporals.format(article.publishedDate, 'dd MMMM yyyy')}">14 Oktober 2026</span>
+          </div>
+
+          <h1 style="font-family:var(--font-heading); font-size:2.2rem; font-weight:800; color:#0f172a; line-height:1.25; margin-bottom:1.5rem;"
+              th:text="${#locale.language == 'en' ? article.titleEn : article.titleId}">
+            Judul Berita Lengkap
+          </h1>
+
+          <div style="width:100%; height:380px; border-radius:8px; overflow:hidden; margin-bottom:2rem;">
+            <img th:src="@{${article.imageUrl}}" src="/assets/hero_facility.jpg" 
+                 style="width:100%; height:100%; object-fit:cover;" th:alt="${article.titleId}">
+          </div>
+
+          <div style="font-size:1.05rem; line-height:1.8; color:#334155; white-space:pre-line;"
+               th:text="${#locale.language == 'en' ? article.contentEn : article.contentId}">
+            Konten artikel...
+          </div>
+
+          <div style="margin-top:2.5rem; padding-top:1.5rem; border-top:1px solid #e2e8f0; display:flex; justify-content:space-between; align-items:center;">
+            <a th:href="@{/#news}" class="btn-outline" style="border-color:#cbd5e1; color:#475569; font-size:0.85rem;">
+              ← Kembali ke Daftar Berita
+            </a>
+            <div style="font-size:0.8rem; color:#94a3b8;">
+              PPRL Media Relations | KKKS SKK Migas
+            </div>
+          </div>
+        </article>
+
+        <!-- Sidebar -->
+        <aside>
+          <div style="background:#ffffff; border:1px solid #e2e8f0; border-radius:12px; padding:1.75rem; box-shadow:var(--shadow-sm); margin-bottom:2rem;">
+            <h4 style="font-family:var(--font-heading); font-weight:700; font-size:1.15rem; color:#0f172a; margin-bottom:1.25rem; border-bottom:2px solid var(--pprl-green-forest); padding-bottom:0.5rem;">
+              Berita Terkait
+            </h4>
+
+            <div style="display:flex; flex-direction:column; gap:1.25rem;">
+              <div th:each="recent : ${recentNews}" th:if="${recent.id != article.id}">
+                <div style="font-size:0.75rem; color:#94a3b8; margin-bottom:0.25rem;" th:text="${#temporals.format(recent.publishedDate, 'dd MMM yyyy')}">Date</div>
+                <a th:href="@{/news/{id}(id=${recent.id})}" 
+                   style="font-family:var(--font-heading); font-weight:600; font-size:0.95rem; color:#0f172a; text-decoration:none; line-height:1.35; display:block;"
+                   th:text="${#locale.language == 'en' ? recent.titleEn : recent.titleId}">
+                  Judul Berita Lain
+                </a>
+              </div>
+            </div>
+          </div>
+
+          <!-- Quick Hotline Card -->
+          <div style="background:linear-gradient(135deg, #071526, #0d2847); border-radius:12px; padding:1.75rem; color:#ffffff;">
+            <div style="font-size:0.75rem; font-weight:700; color:var(--gold-400); text-transform:uppercase; margin-bottom:0.5rem;">
+              Kanal Pelaporan
+            </div>
+            <h5 style="font-family:var(--font-heading); font-size:1.1rem; font-weight:700; margin-bottom:0.75rem;">Whistleblowing System</h5>
+            <p style="font-size:0.85rem; color:#cbd5e1; line-height:1.5; margin-bottom:1.25rem;">
+              Laporkan setiap indikasi pelanggaran etika atau keselamatan kerja secara aman dan rahasia.
+            </p>
+            <button class="btn-primary" data-open-modal="modal-wbs" style="width:100%; justify-content:center; font-size:0.85rem;">
+              Laporkan Pelanggaran
+            </button>
+          </div>
+        </aside>
+
+      </div>
+    </div>
+  </main>
+
+  <!-- Corporate Footer Fragment -->
+  <footer th:replace="~{fragments/footer :: footer}"></footer>
+
+  <!-- Whistleblowing Modal Fragment -->
+  <div th:replace="~{fragments/wbs-modal :: modal}"></div>
+
+  <script th:src="@{/js/app.js}" src="/js/app.js"></script>
+</body>
+</html>

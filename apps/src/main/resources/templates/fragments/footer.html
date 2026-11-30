@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head></head>
+<body>
+
+  <footer id="contact" class="site-footer" th:fragment="footer">
+    <div class="container">
+      <div class="footer-top">
+        <div class="footer-brand">
+          <div class="footer-logo-box">
+            <img th:src="@{/assets/logo_clean_transparent.png}" src="/assets/logo_clean_transparent.png" alt="PPRL Logo" class="header-logo-image">
+            <div style="font-family:var(--font-heading); font-weight:800; font-size:1.3rem; color:#0f172a; letter-spacing:-0.02em;">PPRL<span style="color:var(--pprl-red);">.</span></div>
+          </div>
+          <p th:text="#{footer.desc}">
+            Kontraktor Kontrak Kerja Sama (KKKS) yang beroperasi di bawah pengawasan dan pengendalian SKK Migas untuk pengelolaan Blok Pasir, Kalimantan Timur.
+          </p>
+        </div>
+
+        <div class="footer-col">
+          <h5 th:text="#{footer.col1}">Navigasi</h5>
+          <ul class="footer-links">
+            <li><a th:href="@{/#about}" th:text="#{nav.about}">Tentang Kami</a></li>
+            <li><a th:href="@{/#operations}" th:text="#{nav.operations}">Operasi & Aset</a></li>
+            <li><a th:href="@{/#hse}" th:text="#{nav.hse}">K3LL & Keberlanjutan</a></li>
+            <li><a th:href="@{/#news}" th:text="#{nav.news}">Berita & Media</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h5 th:text="#{footer.col2}">Tata Kelola</h5>
+          <ul class="footer-links">
+            <li><a th:href="@{/#governance}">Pedoman Etika Perusahaan</a></li>
+            <li><a th:href="@{/#skkmigas}">Kemitraan SKK Migas</a></li>
+            <li><a href="#modal-wbs" data-open-modal="modal-wbs">Whistleblowing System</a></li>
+            <li><a th:href="@{/#governance}">Kebijakan Anti Korupsi</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h5 th:text="#{footer.col3}">Kantor & Kontak</h5>
+          <div class="contact-card-footer">
+            <p><strong style="color:var(--pprl-green-forest);">Jakarta Head Office:</strong><br>Menara Prima Lt. 18, Jl. Dr. Ide Anak Agung Gde Agung, Mega Kuningan, Jakarta Selatan.</p>
+            <p style="margin-top:0.75rem;"><strong style="color:var(--pprl-green-forest);">Paser Field Operations:</strong><br>Jl. Jenderal Sudirman, Tanah Grogot, Kabupaten Paser, Kalimantan Timur.</p>
+            <p style="margin-top:0.75rem; border-top:1px solid rgba(255,255,255,0.1); padding-top:0.5rem;">
+              <strong>Email:</strong> info@pasirpetroleum.com<br>
+              <strong>Karir / HR:</strong> hr@pasirpetroleum.com
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <div th:text="#{footer.copyright}">
+          © 2026 Pasir Petroleum Resources Limited (PPRL). Seluruh hak cipta dilindungi undang-undang.
+        </div>
+        <div th:text="#{footer.partnership}">
+          Kemitraan Resmi KKKS - SKK Migas Republik Indonesia
+        </div>
+      </div>
+    </div>
+  </footer>
+
+</body>
+</html>

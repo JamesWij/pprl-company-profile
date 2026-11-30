@@ -1,0 +1,15 @@
+services:
+  - type: web
+    name: pprl-company-profile
+    env: docker
+    plan: free
+    region: singapore
+    dockerfilePath: Dockerfile
+    healthCheckPath: /
+    envVars:
+      - key: PORT
+        value: 10000
+      - key: PPRL_ADMIN_INITIAL_USERNAME
+        value: admin
+      - key: PPRL_ADMIN_INITIAL_PASSWORD
+        value: AdminPPRL2026!

@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pesan Masuk (Inbox) | PPRL Admin CMS</title>
+  
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Outfit:wght@600;700;800&display=swap" rel="stylesheet">
+  
+  <link rel="stylesheet" th:href="@{/css/admin.css}" href="/css/admin.css">
+  <link rel="icon" type="image/png" th:href="@{/assets/logo_cropped.png}">
+</head>
+<body>
+
+  <!-- Sidebar -->
+  <aside th:replace="~{fragments/admin-sidebar :: sidebar('inquiries')}"></aside>
+
+  <!-- Main Content Area -->
+  <main class="admin-main">
+    
+    <!-- Top Bar -->
+    <header class="admin-topbar">
+      <div class="topbar-title-group">
+        <button type="button" class="admin-mobile-toggle" onclick="openAdminSidebar()" aria-label="Buka Menu Navigasi">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><line x1="3" y1="6" x2="21" y2="6"></line><line x1="3" y1="12" x2="21" y2="12"></line><line x1="3" y1="18" x2="21" y2="18"></line></svg>
+        </button>
+        <div class="topbar-title-wrapper">
+          <h1 class="page-title">Pesan Masuk (Inbox)</h1>
+          <p class="page-subtitle">Daftar pertanyaan korporat, kemitraan, dan permohonan informasi dari situs publik</p>
+        </div>
+      </div>
+
+      <div class="topbar-actions">
+        <span class="badge badge-published" th:text="${unreadCount} + ' Belum Dibaca'">0 Belum Dibaca</span>
+      </div>
+    </header>
+
+    <div class="admin-content">
+
+      <!-- Flash Feedback Messages -->
+      <div th:if="${successMessage}" class="alert alert-success">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+          <polyline points="20 6 9 17 4 12"></polyline>
+        </svg>
+        <span th:text="${successMessage}"></span>
+      </div>
+
+      <!-- Inquiries Table Card -->
+      <div class="card">
+        <div class="card-header">
+          <h2 class="card-title">Semua Pesan Masuk</h2>
+          <span style="font-size:0.85rem; color:#64748b;" th:text="${inquiries.size()} + ' Total Pesan'">Total</span>
+        </div>
+        <div class="card-body p-0">
+          <div class="table-responsive">
+            <table class="admin-table inquiries-table">
+              <thead>
+                <tr>
+                  <th style="width:140px;">Waktu</th>
+                  <th style="width:170px;">Pengirim</th>
+                  <th style="width:180px;">Kontak</th>
+                  <th>Subjek & Pesan</th>
+                  <th style="width:110px;">Status</th>
+                  <th style="width:180px; text-align:right;">Aksi</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr th:if="${inquiries.empty}">
+                  <td colspan="6" style="text-align:center; padding:3.5rem 1.5rem; color:#94a3b8;">
+                    Belum ada pesan masuk dari pengunjung website.
+                  </td>
+                </tr>
+                <tr th:each="inq : ${inquiries}" th:style="${inq.status == 'UNREAD'} ? 'background-color: #f0fdf4;' : ''">
+                  <td style="font-size:0.8rem; color:#64748b;" th:text="${#temporals.format(inq.createdAt, 'dd MMM yyyy HH:mm')}">
+                    14 Okt 2026 10:20
+                  </td>
+                  <td>
+                    <div style="font-weight:700; color:#0f172a;" th:text="${inq.fullName}">Nama Pengirim</div>
+                  </td>
+                  <td>
+                    <div style="font-size:0.85rem; color:#334155; margin-bottom:0.15rem;">
+                      <a th:href="'mailto:' + ${inq.email}" th:text="${inq.email}" style="color:var(--admin-accent-green); text-decoration:none; font-weight:500;">email</a>
+                    </div>
+                    <div style="font-size:0.8rem; color:#64748b;" th:text="${inq.phone}">Phone</div>
+                  </td>
+                  <td>
+                    <div style="margin-bottom:0.35rem;">
+                      <a th:href="@{/admin/inquiries/{id}(id=${inq.id})}" class="inquiry-link" th:text="${inq.subject}">Subjek</a>
+                    </div>
+                    <div style="font-size:0.85rem; color:#475569; line-height:1.5; white-space:pre-line;" th:text="${inq.message}">Pesan</div>
+                  </td>
+                  <td>
+                    <span th:if="${inq.status == 'UNREAD'}" class="badge badge-draft">● Baru</span>
+                    <span th:if="${inq.status == 'READ'}" class="badge badge-published">✓ Dibaca</span>
+                    <span th:if="${inq.status == 'RESPONDED'}" class="badge badge-info">Dibalas</span>
+                  </td>
+                  <td style="text-align:right; white-space:nowrap;">
+                    <a th:href="@{/admin/inquiries/{id}(id=${inq.id})}" class="btn-primary btn-sm" style="margin-right:0.35rem;">
+                      Lihat
+                    </a>
+                    <form th:action="@{/admin/inquiries/{id}/status(id=${inq.id})}" method="post" style="display:inline-block; margin-right:0.35rem;">
+                      <input type="hidden" name="status" th:value="${inq.status == 'UNREAD' ? 'READ' : 'UNREAD'}">
+                      <button type="submit" class="btn-secondary btn-sm"
+                              th:text="${inq.status == 'UNREAD'} ? 'Tandai Dibaca' : 'Tandai Belum Dibaca'">
+                        Ubah Status
+                      </button>
+                    </form>
+                    <form th:action="@{/admin/inquiries/{id}/delete(id=${inq.id})}" method="post" style="display:inline-block;"
+                          onsubmit="return confirm('Hapus pesan ini dari arsip?');">
+                      <button type="submit" class="btn-danger btn-sm">
+                        Hapus
+                      </button>
+                    </form>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </main>
+
+</body>
+</html>

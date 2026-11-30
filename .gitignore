@@ -1,0 +1,42 @@
+# Maven
+apps/target/
+target/
+*.class
+
+# Package Files
+*.jar
+*.war
+*.ear
+*.zip
+*.tar.gz
+
+# macOS
+.DS_Store
+.AppleDouble
+.LSOverride
+
+# Database and uploaded media (keep directories clean)
+apps/data/*.db
+apps/data/*.trace.db
+apps/data/*.lock.db
+apps/uploads/*
+!apps/uploads/.gitkeep
+
+# Cloudflare binary executable
+bin/cloudflared
+
+# Logs
+*.log
+logs/
+
+# IDE / Editors
+.idea/
+*.iml
+.vscode/
+.settings/
+.project
+.classpath
+
+# Temporary files
+*.tmp
+*.bak

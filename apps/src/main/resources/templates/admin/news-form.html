@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title th:text="${isNew} ? 'Tulis Berita Baru | PPRL CMS' : 'Edit Berita | PPRL CMS'">Editor Berita | PPRL CMS</title>
+  
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Outfit:wght@600;700;800&display=swap" rel="stylesheet">
+  
+  <link rel="stylesheet" th:href="@{/css/admin.css}" href="/css/admin.css">
+  <link rel="icon" type="image/png" th:href="@{/assets/logo_cropped.png}">
+</head>
+<body>
+
+  <!-- Sidebar -->
+  <aside th:replace="~{fragments/admin-sidebar :: sidebar('news')}"></aside>
+
+  <!-- Main Content Area -->
+  <main class="admin-main">
+    
+    <!-- Top Bar -->
+    <header class="admin-topbar">
+      <div class="topbar-title-group">
+        <button type="button" class="admin-mobile-toggle" onclick="openAdminSidebar()" aria-label="Buka Menu Navigasi">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><line x1="3" y1="6" x2="21" y2="6"></line><line x1="3" y1="12" x2="21" y2="12"></line><line x1="3" y1="18" x2="21" y2="18"></line></svg>
+        </button>
+        <div class="topbar-title-wrapper">
+          <h1 class="page-title" th:text="${isNew} ? 'Tulis Berita Baru' : 'Edit Artikel Berita'">Editor Berita</h1>
+          <p class="page-subtitle">Isi konten dalam Bahasa Indonesia dan Bahasa Inggris untuk pengunjung global</p>
+        </div>
+      </div>
+
+      <div class="topbar-actions">
+        <a th:href="@{/admin/news}" class="btn-secondary" style="text-decoration:none;">
+          ← Kembali ke Daftar
+        </a>
+      </div>
+    </header>
+
+    <div class="admin-content">
+
+      <form th:action="@{/admin/news/save}" th:object="${newsForm}" method="post" enctype="multipart/form-data">
+        <input type="hidden" th:field="*{id}">
+
+        <!-- Layout Grid: 2 Column (Content left, settings right) -->
+        <div style="display:grid; grid-template-columns: 2fr 1fr; gap:2rem; align-items:start;">
+          
+          <!-- Left Column: Bilingual Content -->
+          <div style="display:flex; flex-direction:column; gap:1.75rem;">
+            
+            <!-- Bahasa Indonesia Card -->
+            <div class="card">
+              <div class="card-header" style="background:#f1f5f9; display:flex; align-items:center; gap:0.5rem;">
+                <span style="font-weight:700; color:var(--admin-accent-green);">🇮🇩 Versi Bahasa Indonesia</span>
+              </div>
+              <div class="card-body">
+                <div class="form-group" style="margin-bottom:1.25rem;">
+                  <label class="form-label" style="display:block; font-weight:600; font-size:0.85rem; margin-bottom:0.4rem; color:#334155;">Judul Artikel (ID)</label>
+                  <input type="text" th:field="*{titleId}" class="form-input" style="width:100%; padding:0.75rem; border:1px solid #cbd5e1; border-radius:6px; font-size:0.95rem;" placeholder="Masukkan judul dalam Bahasa Indonesia" required>
+                  <p th:if="${#fields.hasErrors('titleId')}" th:errors="*{titleId}" style="color:#dc2626; font-size:0.8rem; margin-top:0.25rem;"></p>
+                </div>
+
+                <div class="form-group" style="margin-bottom:1.25rem;">
+                  <label class="form-label" style="display:block; font-weight:600; font-size:0.85rem; margin-bottom:0.4rem; color:#334155;">Ringkasan Singkat / Excerpt (ID)</label>
+                  <textarea th:field="*{summaryId}" rows="2" class="form-input" style="width:100%; padding:0.75rem; border:1px solid #cbd5e1; border-radius:6px; font-size:0.95rem;" placeholder="Ringkasan 1-2 kalimat untuk kartu berita di beranda"></textarea>
+                </div>
+
+                <div class="form-group">
+                  <label class="form-label" style="display:block; font-weight:600; font-size:0.85rem; margin-bottom:0.4rem; color:#334155;">Isi Konten Lengkap (ID)</label>
+                  <textarea th:field="*{contentId}" rows="8" class="form-input" style="width:100%; padding:0.75rem; border:1px solid #cbd5e1; border-radius:6px; font-size:0.95rem; font-family:inherit; line-height:1.6;" placeholder="Tuliskan artikel lengkap di sini..." required></textarea>
+                </div>
+              </div>
+            </div>
+
+            <!-- English Version Card -->
+            <div class="card">
+              <div class="card-header" style="background:#f1f5f9; display:flex; align-items:center; gap:0.5rem;">
+                <span style="font-weight:700; color:var(--admin-accent-green);">🇬🇧 English Version</span>
+              </div>
+              <div class="card-body">
+                <div class="form-group" style="margin-bottom:1.25rem;">
+                  <label class="form-label" style="display:block; font-weight:600; font-size:0.85rem; margin-bottom:0.4rem; color:#334155;">Article Title (EN)</label>
+                  <input type="text" th:field="*{titleEn}" class="form-input" style="width:100%; padding:0.75rem; border:1px solid #cbd5e1; border-radius:6px; font-size:0.95rem;" placeholder="Enter title in English">
+                </div>
+
+                <div class="form-group" style="margin-bottom:1.25rem;">
+                  <label class="form-label" style="display:block; font-weight:600; font-size:0.85rem; margin-bottom:0.4rem; color:#334155;">Summary / Excerpt (EN)</label>
+                  <textarea th:field="*{summaryEn}" rows="2" class="form-input" style="width:100%; padding:0.75rem; border:1px solid #cbd5e1; border-radius:6px; font-size:0.95rem;" placeholder="Short 1-2 sentence teaser for homepage"></textarea>
+                </div>
+
+                <div class="form-group">
+                  <label class="form-label" style="display:block; font-weight:600; font-size:0.85rem; margin-bottom:0.4rem; color:#334155;">Full Article Content (EN)</label>
+                  <textarea th:field="*{contentEn}" rows="8" class="form-input" style="width:100%; padding:0.75rem; border:1px solid #cbd5e1; border-radius:6px; font-size:0.95rem; font-family:inherit; line-height:1.6;" placeholder="Write complete English article here..."></textarea>
+                </div>
+              </div>
+            </div>
+
+          </div>
+
+          <!-- Right Column: Settings & Metadata -->
+          <div style="display:flex; flex-direction:column; gap:1.75rem;">
+            
+            <div class="card">
+              <div class="card-header">
+                <h3 class="card-title">Pengaturan Publikasi</h3>
+              </div>
+              <div class="card-body">
+                
+                <div class="form-group" style="margin-bottom:1.25rem;">
+                  <label class="form-label" style="display:block; font-weight:600; font-size:0.85rem; margin-bottom:0.4rem; color:#334155;">Kategori</label>
+                  <select th:field="*{category}" class="form-input" style="width:100%; padding:0.75rem; border:1px solid #cbd5e1; border-radius:6px; font-size:0.95rem;">
+                    <option value="Operasional">Operasional</option>
+                    <option value="K3LL & Lingkungan">K3LL & Lingkungan</option>
+                    <option value="CSR Paser">CSR Paser</option>
+                    <option value="Tata Kelola">Tata Kelola</option>
+                    <option value="Siaran Pers">Siaran Pers</option>
+                  </select>
+                </div>
+
+                <div class="form-group" style="margin-bottom:1.25rem;">
+                  <label class="form-label" style="display:block; font-weight:600; font-size:0.85rem; margin-bottom:0.4rem; color:#334155;">Tanggal Rilis</label>
+                  <input type="date" th:field="*{publishedDate}" class="form-input" style="width:100%; padding:0.75rem; border:1px solid #cbd5e1; border-radius:6px; font-size:0.95rem;" required>
+                </div>
+
+                <div class="form-group" style="margin-bottom:1.5rem;">
+                  <label class="form-label" style="display:block; font-weight:600; font-size:0.85rem; margin-bottom:0.4rem; color:#334155;">Foto / Thumbnail Berita</label>
+                  
+                  <!-- File Upload from Laptop / Device -->
+                  <div style="margin-bottom:0.75rem;">
+                    <label style="display:block; font-size:0.8rem; color:#475569; margin-bottom:0.35rem; font-weight:500;">📁 Unggah File Baru (Maks 5MB - JPG, PNG, WEBP):</label>
+                    <input type="file" name="imageFile" id="newsImageFileInput" accept="image/png, image/jpeg, image/webp" class="form-input" style="width:100%; padding:0.5rem; border:1px dashed #94a3b8; border-radius:6px; font-size:0.85rem; background:#f8fafc;" onchange="previewNewsImage(this)">
+                  </div>
+
+                  <!-- Image Preview Box -->
+                  <div id="imagePreviewContainer" style="margin-bottom:0.75rem; text-align:center; background:#f1f5f9; border-radius:8px; padding:0.5rem; border:1px solid #e2e8f0;">
+                    <img id="newsImagePreview" th:src="*{imageUrl != null and !imageUrl.isEmpty()} ? *{imageUrl} : '/assets/hero_facility.jpg'" alt="Preview" style="max-width:100%; height:130px; object-fit:cover; border-radius:6px; display:inline-block;">
+                    <div style="font-size:0.75rem; color:#64748b; margin-top:0.35rem;">Preview Gambar Thumbnail</div>
+                  </div>
+
+                  <!-- Alternative / Fallback URL Input -->
+                  <div>
+                    <label style="display:block; font-size:0.8rem; color:#475569; margin-bottom:0.35rem; font-weight:500;">Atau gunakan URL / CDN Gambar:</label>
+                    <input type="text" th:field="*{imageUrl}" id="newsImageUrlInput" class="form-input" style="width:100%; padding:0.6rem 0.75rem; border:1px solid #cbd5e1; border-radius:6px; font-size:0.85rem;" placeholder="/assets/hero_facility.jpg atau https://cdn..." oninput="previewNewsUrl(this.value)">
+                  </div>
+                </div>
+
+                <div class="form-group" style="margin-bottom:1.75rem; background:#f8fafc; border:1px solid #e2e8f0; border-radius:8px; padding:0.85rem 1rem;">
+                  <label style="display:inline-flex; align-items:center; gap:0.6rem; font-weight:600; font-size:0.9rem; color:#0f172a; cursor:pointer;">
+                    <input type="checkbox" th:field="*{published}" style="width:18px; height:18px; accent-color:var(--admin-accent-green);">
+                    <span>Tayangkan ke Publik (Publish)</span>
+                  </label>
+                </div>
+
+                <button type="submit" class="btn-primary" style="width:100%; justify-content:center; padding:0.85rem; font-size:0.95rem;">
+                  Simpan & Publikasikan
+                </button>
+              </div>
+            </div>
+
+          </div>
+
+        </div>
+      </form>
+
+    </div>
+  </main>
+
+  <script>
+    function previewNewsImage(input) {
+      if (input.files && input.files[0]) {
+        const reader = new FileReader();
+        reader.onload = function(e) {
+          document.getElementById('newsImagePreview').src = e.target.result;
+        };
+        reader.readAsDataURL(input.files[0]);
+      }
+    }
+
+    function previewNewsUrl(url) {
+      if (url && url.trim().length > 3) {
+        document.getElementById('newsImagePreview').src = url.trim();
+      }
+    }
+  </script>
+</body>
+</html>

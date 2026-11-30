@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Detail Pesan | PPRL Admin CMS</title>
+  
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Outfit:wght@600;700;800&display=swap" rel="stylesheet">
+  
+  <link rel="stylesheet" th:href="@{/css/admin.css}" href="/css/admin.css">
+  <link rel="icon" type="image/png" th:href="@{/assets/logo_cropped.png}">
+</head>
+<body>
+
+  <!-- Sidebar -->
+  <aside th:replace="~{fragments/admin-sidebar :: sidebar('inquiries')}"></aside>
+
+  <!-- Main Content Area -->
+  <main class="admin-main">
+    
+    <!-- Top Bar -->
+    <header class="admin-topbar">
+      <div class="topbar-title-group">
+        <button type="button" class="admin-mobile-toggle" onclick="openAdminSidebar()" aria-label="Buka Menu Navigasi">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><line x1="3" y1="6" x2="21" y2="6"></line><line x1="3" y1="12" x2="21" y2="12"></line><line x1="3" y1="18" x2="21" y2="18"></line></svg>
+        </button>
+        <div class="topbar-title-wrapper">
+          <h1 class="page-title">Detail Pesan Masuk</h1>
+          <p class="page-subtitle">Informasi pengirim dan rincian pesan kontak publik</p>
+        </div>
+      </div>
+
+      <div class="topbar-actions">
+        <a th:href="@{/admin/dashboard}" class="btn-secondary btn-sm">
+          ← Kembali ke Dashboard
+        </a>
+        <a th:href="@{/admin/inquiries}" class="btn-secondary btn-sm">
+          Semua Inbox
+        </a>
+      </div>
+    </header>
+
+    <div class="admin-content">
+
+      <!-- Flash Feedback Messages -->
+      <div th:if="${successMessage}" class="alert alert-success">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+          <polyline points="20 6 9 17 4 12"></polyline>
+        </svg>
+        <span th:text="${successMessage}"></span>
+      </div>
+
+      <!-- Main Detail Card -->
+      <div class="card" style="max-width: 900px; margin: 0 auto;">
+        
+        <!-- Header -->
+        <div class="card-header" style="flex-wrap: wrap; gap: 1rem;">
+          <div>
+            <div style="font-size: 0.8rem; font-weight: 700; color: #64748b; text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 0.25rem;">
+              Subjek Pesan
+            </div>
+            <h2 class="card-title" style="font-size: 1.35rem;" th:text="${inquiry.subject}">Subjek Pesan</h2>
+          </div>
+
+          <div style="display: flex; align-items: center; gap: 0.75rem;">
+            <span th:if="${inquiry.status == 'UNREAD'}" class="badge badge-draft">● Belum Dibaca</span>
+            <span th:if="${inquiry.status == 'READ'}" class="badge badge-published">✓ Telah Dibaca</span>
+            <span th:if="${inquiry.status == 'RESPONDED'}" class="badge badge-info">Dibalas</span>
+            <span style="font-size: 0.85rem; color: #64748b;" th:text="${#temporals.format(inquiry.createdAt, 'dd MMMM yyyy, HH:mm')} + ' WIB'">
+              21 Okt 2026, 15:00 WIB
+            </span>
+          </div>
+        </div>
+
+        <!-- Body -->
+        <div class="card-body">
+
+          <!-- Sender Profile Box -->
+          <div style="background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 10px; padding: 1.25rem 1.5rem; margin-bottom: 1.75rem; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 1rem;">
+            <div style="display: flex; align-items: center; gap: 1rem;">
+              <div style="width: 48px; height: 48px; border-radius: 50%; background: #e0f2fe; color: #0284c7; display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 1.25rem;">
+                <span th:text="${#strings.substring(inquiry.fullName, 0, 1)}">B</span>
+              </div>
+              <div>
+                <div style="font-weight: 800; font-size: 1.1rem; color: #0f172a;" th:text="${inquiry.fullName}">Nama Pengirim</div>
+                <div style="font-size: 0.85rem; color: #64748b; display: flex; align-items: center; gap: 1rem; margin-top: 0.2rem;">
+                  <span>📧 <a th:href="'mailto:' + ${inquiry.email}" th:text="${inquiry.email}" style="color: var(--admin-accent-green); text-decoration: none; font-weight: 600;">email@domain.com</a></span>
+                  <span th:if="${inquiry.phone != null and !inquiry.phone.isEmpty()}">📞 <span th:text="${inquiry.phone}">+628123456789</span></span>
+                </div>
+              </div>
+            </div>
+
+            <div>
+              <a th:href="'mailto:' + ${inquiry.email} + '?subject=Re: ' + ${inquiry.subject}" class="btn-primary" style="padding: 0.55rem 1rem; font-size: 0.85rem;">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path>
+                  <polyline points="22,6 12,13 2,6"></polyline>
+                </svg>
+                <span>Kirim Email Balasan</span>
+              </a>
+            </div>
+          </div>
+
+          <!-- Message Text Box -->
+          <div style="margin-bottom: 2rem;">
+            <label class="form-label" style="font-size: 0.85rem; color: #475569; text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 0.65rem;">
+              Isi Pesan:
+            </label>
+            <div style="background: #ffffff; border: 1px solid #e2e8f0; border-radius: 10px; padding: 1.5rem; font-size: 0.975rem; color: #1e293b; line-height: 1.7; white-space: pre-wrap; font-family: inherit; min-height: 140px;" th:text="${inquiry.message}">
+              Isi pesan yang dikirimkan oleh pengunjung...
+            </div>
+          </div>
+
+          <!-- Status Management Buttons -->
+          <div style="display: flex; justify-content: space-between; align-items: center; border-top: 1px solid #e2e8f0; padding-top: 1.5rem; flex-wrap: wrap; gap: 1rem;">
+            
+            <div style="display: flex; align-items: center; gap: 0.5rem; flex-wrap: wrap;">
+              <span style="font-size: 0.85rem; font-weight: 600; color: #64748b; margin-right: 0.5rem;">Ubah Status:</span>
+              
+              <form th:action="@{/admin/inquiries/{id}/status(id=${inquiry.id})}" method="post" style="display: inline-block;">
+                <input type="hidden" name="status" value="UNREAD">
+                <input type="hidden" name="redirectUrl" th:value="'/admin/inquiries/' + ${inquiry.id}">
+                <button type="submit" class="btn-secondary btn-sm" th:disabled="${inquiry.status == 'UNREAD'}">
+                  Tandai Belum Dibaca
+                </button>
+              </form>
+
+              <form th:action="@{/admin/inquiries/{id}/status(id=${inquiry.id})}" method="post" style="display: inline-block;">
+                <input type="hidden" name="status" value="READ">
+                <input type="hidden" name="redirectUrl" th:value="'/admin/inquiries/' + ${inquiry.id}">
+                <button type="submit" class="btn-secondary btn-sm" th:disabled="${inquiry.status == 'READ'}">
+                  Tandai Sudah Dibaca
+                </button>
+              </form>
+
+              <form th:action="@{/admin/inquiries/{id}/status(id=${inquiry.id})}" method="post" style="display: inline-block;">
+                <input type="hidden" name="status" value="RESPONDED">
+                <input type="hidden" name="redirectUrl" th:value="'/admin/inquiries/' + ${inquiry.id}">
+                <button type="submit" class="btn-secondary btn-sm" th:disabled="${inquiry.status == 'RESPONDED'}">
+                  Tandai Sudah Dibalas
+                </button>
+              </form>
+            </div>
+
+            <div>
+              <form th:action="@{/admin/inquiries/{id}/delete(id=${inquiry.id})}" method="post"
+                    onsubmit="return confirm('Apakah Anda yakin ingin menghapus pesan ini?');">
+                <input type="hidden" name="redirectUrl" value="/admin/dashboard">
+                <button type="submit" class="btn-danger btn-sm">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <polyline points="3 6 5 6 21 6"></polyline>
+                    <path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path>
+                  </svg>
+                  <span>Hapus Pesan</span>
+                </button>
+              </form>
+            </div>
+
+          </div>
+
+        </div>
+
+      </div>
+
+    </div>
+  </main>
+
+</body>
+</html>

@@ -1,0 +1,11 @@
+.git
+.gitignore
+.DS_Store
+apps/target
+target
+bin/cloudflared
+preview.zip
+*.pdf
+*.docx
+*.log
+apps/data/*.db

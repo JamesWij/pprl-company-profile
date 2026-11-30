@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pita Metrik Operasi | PPRL Admin CMS</title>
+  
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Outfit:wght@600;700;800&display=swap" rel="stylesheet">
+  
+  <link rel="stylesheet" th:href="@{/css/admin.css}" href="/css/admin.css">
+  <link rel="icon" type="image/png" th:href="@{/assets/logo_cropped.png}">
+</head>
+<body>
+
+  <!-- Sidebar -->
+  <aside th:replace="~{fragments/admin-sidebar :: sidebar('metrics')}"></aside>
+
+  <!-- Main Content Area -->
+  <main class="admin-main">
+    
+    <!-- Top Bar -->
+    <header class="admin-topbar">
+      <div class="topbar-title-group">
+        <button type="button" class="admin-mobile-toggle" onclick="openAdminSidebar()" aria-label="Buka Menu Navigasi">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><line x1="3" y1="6" x2="21" y2="6"></line><line x1="3" y1="12" x2="21" y2="12"></line><line x1="3" y1="18" x2="21" y2="18"></line></svg>
+        </button>
+        <div class="topbar-title-wrapper">
+          <h1 class="page-title">Pita Metrik Operasi (KPI Beranda)</h1>
+          <p class="page-subtitle">Kelola indikator kinerja utama dan capaian operasional yang tampil di pita beranda</p>
+        </div>
+      </div>
+
+      <div class="topbar-actions">
+        <button type="button" class="btn-primary" onclick="openMetricModal()">
+          <span>+ Tambah Metrik Baru</span>
+        </button>
+        <a th:href="@{/}" target="_blank" class="btn-secondary">
+          <span>Lihat di Beranda ↗</span>
+        </a>
+      </div>
+    </header>
+
+    <div class="admin-content">
+
+      <!-- Flash Feedback Messages -->
+      <div th:if="${successMessage}" class="alert-box alert-success" style="padding:0.85rem 1.25rem; border-radius:10px; background:#dcfce7; border:1px solid #86efac; color:#15803d; margin-bottom:1.5rem; font-weight:600; display:flex; align-items:center; gap:0.5rem;">
+        ✓ <span th:text="${successMessage}"></span>
+      </div>
+
+      <!-- Metrics Forms Grid -->
+      <div class="metrics-editor-grid">
+        
+        <div th:each="m : ${metrics}" class="card metric-editor-card">
+          <div class="card-header" style="display:flex; justify-content:space-between; align-items:flex-start;">
+            <div>
+              <span class="metric-editor-key" th:text="${m.metricKey}">KEY</span>
+              <h3 class="card-title" th:text="${m.labelId}">Label ID</h3>
+            </div>
+            <div style="display:flex; align-items:center; gap:0.5rem;">
+              <span class="badge" th:classappend="${m.colorClass == 'red'} ? 'badge-danger' : 'badge-published'" th:text="${m.colorClass == 'red' ? 'Aksen Merah' : 'Aksen Hijau'}">Warna</span>
+              <form th:action="@{/admin/metrics/delete/{id}(id=${m.id})}" method="post" style="display:inline;" onsubmit="return confirm('Apakah Anda yakin ingin menghapus metrik ini?');">
+                <button type="submit" class="btn-secondary" style="padding:0.25rem 0.5rem; font-size:0.75rem; color:#b91c1c; border-color:#fca5a5;" title="Hapus metrik">
+                  Hapus
+                </button>
+              </form>
+            </div>
+          </div>
+
+          <div class="card-body">
+            <form th:action="@{/admin/metrics/update/{id}(id=${m.id})}" method="post">
+              
+              <div class="metric-row-3col">
+                <div class="form-group" style="margin-bottom:0;">
+                  <label class="form-label">Nilai / Angka *</label>
+                  <input type="text" name="value" th:value="${m.value}" class="form-input metric-value-input" required>
+                </div>
+                <div class="form-group" style="margin-bottom:0;">
+                  <label class="form-label">Satuan (ID)</label>
+                  <input type="text" name="unitId" th:value="${m.unitId}" class="form-input">
+                </div>
+                <div class="form-group" style="margin-bottom:0;">
+                  <label class="form-label">Satuan (EN)</label>
+                  <input type="text" name="unitEn" th:value="${m.unitEn}" class="form-input">
+                </div>
+              </div>
+
+              <div class="form-group">
+                <label class="form-label">Label Bahasa Indonesia *</label>
+                <input type="text" name="labelId" th:value="${m.labelId}" class="form-input" required>
+              </div>
+
+              <div class="form-group">
+                <label class="form-label">Label English *</label>
+                <input type="text" name="labelEn" th:value="${m.labelEn}" class="form-input" required>
+              </div>
+
+              <button type="submit" class="btn-primary btn-metric-submit">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+                  <polyline points="20 6 9 17 4 12"></polyline>
+                </svg>
+                <span>Perbarui Metrik Ini</span>
+              </button>
+            </form>
+          </div>
+        </div>
+
+      </div>
+
+    </div>
+  </main>
+
+  <!-- Modal Tambah Metrik Baru -->
+  <div id="metricModal" class="admin-modal-backdrop">
+    <div class="admin-modal-content" style="max-width:560px;">
+      <div class="admin-modal-header">
+        <h3 class="admin-modal-title">Tambah Metrik Baru</h3>
+        <button type="button" class="admin-modal-close" onclick="closeMetricModal()">✕</button>
+      </div>
+      <form th:action="@{/admin/metrics/add}" method="post">
+        <div class="admin-modal-body" style="display:flex; flex-direction:column; gap:1rem;">
+          
+          <div style="display:grid; grid-template-columns:1fr 1fr; gap:1rem;">
+            <div class="form-group" style="margin-bottom:0;">
+              <label class="form-label">Kunci Metrik (Kode Unik) *</label>
+              <input type="text" name="metricKey" class="form-input" placeholder="GAS_RESERVES" required>
+            </div>
+            <div class="form-group" style="margin-bottom:0;">
+              <label class="form-label">Tema Warna Aksen</label>
+              <select name="colorClass" class="form-input">
+                <option value="">Aksen Hijau Hutan</option>
+                <option value="red">Aksen Merah Energi</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="metric-row-3col">
+            <div class="form-group" style="margin-bottom:0;">
+              <label class="form-label">Nilai / Angka *</label>
+              <input type="text" name="value" class="form-input" placeholder="850+" required>
+            </div>
+            <div class="form-group" style="margin-bottom:0;">
+              <label class="form-label">Satuan (ID)</label>
+              <input type="text" name="unitId" class="form-input" placeholder="BSCF">
+            </div>
+            <div class="form-group" style="margin-bottom:0;">
+              <label class="form-label">Satuan (EN)</label>
+              <input type="text" name="unitEn" class="form-input" placeholder="BSCF">
+            </div>
+          </div>
+
+          <div class="form-group" style="margin-bottom:0;">
+            <label class="form-label">Label Bahasa Indonesia *</label>
+            <input type="text" name="labelId" class="form-input" placeholder="Estimasi Cadangan Gas Alam Terbukti" required>
+          </div>
+
+          <div class="form-group" style="margin-bottom:0;">
+            <label class="form-label">Label English *</label>
+            <input type="text" name="labelEn" class="form-input" placeholder="Estimated Proven Natural Gas Reserves" required>
+          </div>
+
+          <div class="form-group" style="margin-bottom:0;">
+            <label class="form-label">Urutan Tampil (Sort Order)</label>
+            <input type="number" name="sortOrder" class="form-input" value="5">
+          </div>
+
+        </div>
+        <div class="admin-modal-footer">
+          <button type="button" class="btn-secondary" onclick="closeMetricModal()">Batal</button>
+          <button type="submit" class="btn-primary">
+            <span>Simpan Metrik Baru</span>
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script>
+    function openMetricModal() {
+      document.getElementById('metricModal').classList.add('active');
+    }
+
+    function closeMetricModal() {
+      document.getElementById('metricModal').classList.remove('active');
+    }
+
+    document.getElementById('metricModal').addEventListener('click', function(e) {
+      if (e.target === this) {
+        closeMetricModal();
+      }
+    });
+  </script>
+
+</body>
+</html>

@@ -1,0 +1,539 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" th:lang="${#locale.language}">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title th:text="#{app.name} + ' | ' + #{app.tagline}">PPRL - Pasir Petroleum Resources Limited | KKKS SKK Migas</title>
+  <meta name="description" content="Profil Resmi Pasir Petroleum Resources Limited (PPRL) - Kontraktor Kontrak Kerja Sama (KKKS) SKK Migas untuk pengelolaan Blok Pasir di Kalimantan Timur.">
+
+  <!-- Google Fonts: Outfit (headings) & Inter (body) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@500;600;700;800&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" th:href="@{/css/style.css}" href="/css/style.css">
+  <link rel="icon" type="image/png" th:href="@{/assets/logo_cropped.png}">
+</head>
+<body>
+
+  <!-- Topbar Fragment -->
+  <aside th:replace="~{fragments/header :: topbar}"></aside>
+
+  <!-- Sticky Navbar Fragment -->
+  <header th:replace="~{fragments/header :: navbar}"></header>
+
+  <!-- Hero Section -->
+  <section class="hero-section">
+    <div class="hero-background">
+      <img th:src="@{/assets/hero_facility.jpg}" src="/assets/hero_facility.jpg" 
+           alt="Fasilitas Produksi Minyak dan Gas PPRL di Kalimantan Timur">
+    </div>
+    <div class="hero-overlay"></div>
+    <div class="container hero-content">
+      <div class="hero-tag">
+        <span style="display:inline-block; width:8px; height:8px; background:var(--gold-400); border-radius:50%;"></span>
+        <span th:text="#{hero.tag}">Energi Hulu Migas Berkelanjutan</span>
+      </div>
+      <h1 class="hero-title">
+        <span th:text="#{hero.title}">Mendorong Ketahanan Energi Indonesia di</span> 
+        <span class="highlight" th:text="#{hero.title.highlight}">Blok Pasir</span>
+      </h1>
+      <p class="hero-desc" th:text="#{hero.desc}">
+        Pasir Petroleum Resources Limited (PPRL) berkomitmen menjalankan eksplorasi dan produksi minyak bumi dengan standar keselamatan kelas dunia, kepatuhan regulasi, dan tanggung jawab lingkungan di Kalimantan Timur.
+      </p>
+      <div class="hero-buttons">
+        <a th:href="@{/#operations}" class="btn-primary" th:text="#{hero.btn.explore}">Jelajahi Operasi Kami</a>
+        <a th:href="@{/#hse}" class="btn-outline" th:text="#{hero.btn.report}">Laporan Keberlanjutan</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Live Dynamic Metrics Ribbon -->
+  <div class="container">
+    <div class="metrics-ribbon">
+      <div class="metrics-grid">
+        <div th:each="m, iter : ${metrics}" class="metric-card">
+          <div class="metric-value" th:classappend="${m.colorClass}">
+            <span th:text="${m.value}">5.2M+</span>
+            <span class="metric-unit" th:text="${#locale.language == 'en'} ? ${m.unitEn} : ${m.unitId}">Jam</span>
+          </div>
+          <div class="metric-label" 
+               th:text="${#locale.language == 'en'} ? ${m.labelEn} : ${m.labelId}">Jam Kerja Selamat (Zero LTI)</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- About Section -->
+  <section id="about" class="section-padding">
+    <div class="container">
+      <div class="about-grid">
+        <div class="about-narrative">
+          <span class="section-tag" th:text="#{about.tag}">Siapa Kami</span>
+          <h2 class="section-title" th:text="#{about.title}">Pilar Eksplorasi & Produksi Migas Nasional</h2>
+          <p th:text="#{about.p1}">
+            Pasir Petroleum Resources Limited (PPRL) beroperasi sebagai Kontraktor Kontrak Kerja Sama (KKKS) yang bermitra dengan SKK Migas untuk mengoptimalkan potensi hidrokarbon di wilayah cekungan strategis Kalimantan Timur.
+          </p>
+          <p th:text="#{about.p2}">
+            Sejak penandatanganan Production Sharing Contract (PSC) dan penemuan cadangan komersial melalui sumur eksplorasi Kinanti, kami terus berinvestasi pada teknologi pengeboran modern dan pemberdayaan masyarakat lokal.
+          </p>
+
+          <div class="feature-list">
+            <div class="feature-item">
+              <div class="feature-icon">✓</div>
+              <div class="feature-text">
+                <h4 th:text="#{about.feat1.title}">Kepatuhan Good Corporate Governance</h4>
+                <p th:text="#{about.feat1.desc}">Transparansi penuh dalam setiap rantai nilai operasional dan komersial.</p>
+              </div>
+            </div>
+
+            <div class="feature-item">
+              <div class="feature-icon">✓</div>
+              <div class="feature-text">
+                <h4 th:text="#{about.feat2.title}">Keselamatan Kerja Tanpa Kompromi</h4>
+                <p th:text="#{about.feat2.desc}">Penerapan prinsip Zero Harm untuk seluruh personil dan mitra kerja.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="about-card-banner">
+          <img th:src="@{/assets/hero_facility.jpg}" src="/assets/hero_facility.jpg" alt="Operasional Blok Pasir">
+          <div class="about-card-badge">
+            <h5 th:text="#{about.badge.title}">Blok Pasir, Kalimantan Timur</h5>
+            <p th:text="#{about.badge.desc}">Pusat operasi hulu migas terintegrasi mencakup eksplorasi, pemrosesan, dan lifting.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Vision & Mission Sub-section -->
+      <div id="vision" class="vision-grid">
+        <div class="vision-card">
+          <h4 th:text="#{vision.title}">Visi Kami</h4>
+          <p th:text="#{vision.desc}">Menjadi Kontraktor Kontrak Kerja Sama (KKKS) hulu migas terpercaya berkelas dunia yang berkontribusi nyata pada ketahanan energi nasional dan kemakmuran masyarakat Kalimantan Timur.</p>
+        </div>
+        <div class="vision-card red-top">
+          <h4 th:text="#{mission.title}">Misi Kami</h4>
+          <p th:text="#{mission.desc}">Melaksanakan eksplorasi dan eksploitasi migas secara efisien, aman (Zero LTI), mematuhi prinsip GCG serta ramah lingkungan dengan memberdayakan potensi SDM dan vendor lokal.</p>
+        </div>
+      </div>
+
+      <!-- Leadership Sub-section -->
+      <div id="leadership" class="leadership-section">
+        <div class="section-header" style="margin-bottom:2.5rem;">
+          <span class="section-tag" th:text="#{leadership.tag}">Kepemimpinan</span>
+          <h2 class="section-title" style="font-size:2rem;" th:text="#{leadership.title}">Dewan Direksi & Manajemen</h2>
+          <p class="section-subtitle" th:text="#{leadership.subtitle}">Didukung oleh para profesional berpengalaman puluhan tahun di industri hulu migas nasional dan internasional.</p>
+        </div>
+
+        <div class="leadership-grid">
+          <div th:each="l : ${leaders}" class="leader-card">
+            <div style="display:flex; justify-content:center; margin-bottom:1rem;">
+              <img th:if="${l.photoUrl != null and !l.photoUrl.isBlank()}" 
+                   th:src="${l.photoUrl}" 
+                   th:alt="${l.name}" 
+                   style="width:72px; height:72px; border-radius:50%; object-fit:cover; border:3px solid var(--slate-200); box-shadow:var(--shadow-sm);">
+              <div th:unless="${l.photoUrl != null and !l.photoUrl.isBlank()}" 
+                   class="leader-avatar" 
+                   th:styleappend="${l.badgeColor == 'red'} ? 'background:var(--pprl-red-light); color:var(--pprl-red); border-color:var(--pprl-red-border);' : (${l.badgeColor == 'lime'} ? 'background:var(--pprl-green-lime-light); color:var(--pprl-green-forest); border-color:var(--pprl-green-lime);' : '')"
+                   th:text="${l.avatarInitials}">DR</div>
+            </div>
+            <h5 th:text="${l.name}">Board of Directors</h5>
+            <div class="leader-role" th:text="${#locale.language == 'en'} ? ${l.roleEn} : ${l.roleId}">Executive Leadership</div>
+            <p class="leader-desc" th:text="${#locale.language == 'en'} ? ${l.descriptionEn} : ${l.descriptionId}">Memimpin strategi korporasi, tata kelola portofolio aset PSC, dan ekspansi investasi hulu migas.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Operations & Assets (Interactive Tabs) -->
+  <section id="operations" class="section-padding operations-section">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-tag" th:text="#{ops.tag}">Portofolio Strategis</span>
+        <h2 class="section-title" th:text="#{ops.title}">Wilayah Kerja & Fasilitas Operasional</h2>
+        <p class="section-subtitle" th:text="#{ops.subtitle}">Pengelolaan aset hulu migas berstandar internasional dari sumur hingga titik serah komersial.</p>
+      </div>
+
+      <!-- Tabs Navigation -->
+      <div class="ops-tabs">
+        <th:block th:if="${facilities != null and !facilities.empty}">
+          <button th:each="f, stat : ${facilities}" 
+                  class="ops-tab-btn" 
+                  th:classappend="${stat.first} ? ' active' : ''"
+                  th:data-tab="${f.tabKey}" 
+                  th:text="${currentLang == 'en' ? f.tabTitleEn : f.tabTitleId}">
+            Blok Pasir Overview
+          </button>
+        </th:block>
+        <th:block th:if="${facilities == null or facilities.empty}">
+          <button class="ops-tab-btn active" data-tab="tab-blok-pasir" th:text="#{ops.tab1}">Blok Pasir Overview</button>
+          <button class="ops-tab-btn" data-tab="tab-kinanti" th:text="#{ops.tab2}">Lapangan Kinanti</button>
+          <button class="ops-tab-btn" data-tab="tab-facility" th:text="#{ops.tab3}">Central Processing & Lifting</button>
+        </th:block>
+      </div>
+
+      <!-- Tab Contents (Dynamic from Database) -->
+      <th:block th:if="${facilities != null and !facilities.empty}">
+        <div th:each="f, stat : ${facilities}" 
+             th:id="${f.tabKey}" 
+             class="ops-tab-content" 
+             th:classappend="${stat.first} ? ' active' : ''">
+          <div class="ops-detail-grid">
+            <div class="ops-info">
+              <h4 th:text="${currentLang == 'en' ? f.headingEn : f.headingId}">Blok Pasir (PSC Concession)</h4>
+              <p th:text="${currentLang == 'en' ? f.descriptionEn : f.descriptionId}">
+                Konsesi Blok Pasir terletak di Kabupaten Paser, Kalimantan Timur. Di bawah kontrak PSC yang diawasi SKK Migas, PPRL memegang hak eksplorasi dan eksploitasi di salah satu cekungan hidrokarbon paling prospektif di Indonesia bagian timur.
+              </p>
+              <div class="ops-specs-list">
+                <div th:if="${f.spec1LabelId != null and !#strings.isEmpty(f.spec1LabelId)}" class="ops-spec-item">
+                  <span class="title" th:text="${currentLang == 'en' ? f.spec1LabelEn : f.spec1LabelId}">Lokasi Administratif</span>
+                  <span class="value" th:text="${currentLang == 'en' ? f.spec1ValueEn : f.spec1ValueId}">Kab. Paser, Kalimantan Timur</span>
+                </div>
+                <div th:if="${f.spec2LabelId != null and !#strings.isEmpty(f.spec2LabelId)}" class="ops-spec-item">
+                  <span class="title" th:text="${currentLang == 'en' ? f.spec2LabelEn : f.spec2LabelId}">Status Kontrak</span>
+                  <span class="value" th:text="${currentLang == 'en' ? f.spec2ValueEn : f.spec2ValueId}">PSC Aktif (KKKS SKK Migas)</span>
+                </div>
+                <div th:if="${f.spec3LabelId != null and !#strings.isEmpty(f.spec3LabelId)}" class="ops-spec-item">
+                  <span class="title" th:text="${currentLang == 'en' ? f.spec3LabelEn : f.spec3LabelId}">Tipe Hidrokarbon</span>
+                  <span class="value" th:text="${currentLang == 'en' ? f.spec3ValueEn : f.spec3ValueId}">Light-to-Medium Sweet Crude</span>
+                </div>
+                <div th:if="${f.spec4LabelId != null and !#strings.isEmpty(f.spec4LabelId)}" class="ops-spec-item">
+                  <span class="title" th:text="${currentLang == 'en' ? f.spec4LabelEn : f.spec4LabelId}">Fokus Saat Ini</span>
+                  <span class="value" th:text="${currentLang == 'en' ? f.spec4ValueEn : f.spec4ValueId}">Optimasi Lifting & Eksplorasi</span>
+                </div>
+              </div>
+            </div>
+            <div class="ops-map-visual">
+              <div class="map-card-header">
+                <span style="font-weight:700; font-size:0.9rem; color:#ffffff;" th:text="${f.mapCardTitle}">Koordinat Operasional</span>
+                <span class="map-status-pill" th:text="${f.mapStatusPill}">● ACTIVE PRODUCING</span>
+              </div>
+              
+              <!-- Google Maps Embed Interactive Map -->
+              <div th:if="${f.cleanMapEmbedUrl != null}" style="position:relative; width:100%; height:260px; border-radius:12px; overflow:hidden; border:1px solid rgba(255,255,255,0.12); box-shadow:0 8px 24px rgba(0,0,0,0.45); background:#0f172a;">
+                <iframe th:src="${f.cleanMapEmbedUrl}" 
+                        width="100%" 
+                        height="100%" 
+                        style="border:0;" 
+                        allowfullscreen="" 
+                        loading="lazy" 
+                        referrerpolicy="no-referrer-when-downgrade">
+                </iframe>
+                <div style="position:absolute; bottom:10px; left:10px; background:rgba(7,21,38,0.88); backdrop-filter:blur(8px); border:1px solid rgba(255,255,255,0.15); padding:4px 10px; border-radius:6px; font-size:0.75rem; color:#00f2fe; font-weight:700; display:flex; align-items:center; gap:6px; pointer-events:none;">
+                  <span style="width:7px; height:7px; border-radius:50%; background:#10b981; display:inline-block; box-shadow:0 0 8px #10b981;"></span>
+                  <span th:text="${f.mapPinLabel}">BLOK PASIR</span>
+                </div>
+              </div>
+
+              <!-- Fallback Visual Mock Canvas -->
+              <div th:if="${f.cleanMapEmbedUrl == null}" class="map-canvas-mock">
+                <div class="map-pin-pulse">
+                  <div class="pin-circle"></div>
+                  <div class="pin-label" th:text="${f.mapPinLabel}">BLOK PASIR (KALTIM)</div>
+                </div>
+              </div>
+
+            </div>
+          </div>
+        </div>
+      </th:block>
+
+      <!-- Fallback Tab Contents if database is empty -->
+      <th:block th:if="${facilities == null or facilities.empty}">
+        <!-- Tab Content 1: Blok Pasir -->
+        <div id="tab-blok-pasir" class="ops-tab-content active">
+          <div class="ops-detail-grid">
+            <div class="ops-info">
+              <h4>Blok Pasir (PSC Concession)</h4>
+              <p>
+                Konsesi Blok Pasir terletak di Kabupaten Paser, Kalimantan Timur. Di bawah kontrak PSC yang diawasi SKK Migas, PPRL memegang hak eksplorasi dan eksploitasi di salah satu cekungan hidrokarbon paling prospektif di Indonesia bagian timur.
+              </p>
+              <div class="ops-specs-list">
+                <div class="ops-spec-item">
+                  <span class="title">Lokasi Administratif</span>
+                  <span class="value">Kab. Paser, Kalimantan Timur</span>
+                </div>
+                <div class="ops-spec-item">
+                  <span class="title">Status Kontrak</span>
+                  <span class="value">PSC Aktif (KKKS SKK Migas)</span>
+                </div>
+                <div class="ops-spec-item">
+                  <span class="title">Tipe Hidrokarbon</span>
+                  <span class="value">Light-to-Medium Sweet Crude</span>
+                </div>
+                <div class="ops-spec-item">
+                  <span class="title">Fokus Saat Ini</span>
+                  <span class="value">Optimasi Lifting & Eksplorasi</span>
+                </div>
+              </div>
+            </div>
+            <div class="ops-map-visual">
+              <div class="map-card-header">
+                <span style="font-weight:700; font-size:0.9rem; color:#ffffff;">Koordinat Operasional</span>
+                <span class="map-status-pill">● ACTIVE PRODUCING</span>
+              </div>
+              <div class="map-canvas-mock">
+                <div class="map-pin-pulse">
+                  <div class="pin-circle"></div>
+                  <div class="pin-label">BLOK PASIR (KALTIM)</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Tab Content 2: Kinanti -->
+        <div id="tab-kinanti" class="ops-tab-content">
+          <div class="ops-detail-grid">
+            <div class="ops-info">
+              <h4>Lapangan Minyak Kinanti</h4>
+              <p>
+                Penemuan penting dimulai melalui sumur eksplorasi Kinanti-1 yang mengonfirmasi keberadaan cadangan minyak bumi komersial, kemudian dilanjutkan dengan pengeboran sumur pengembangan lanjutan guna meningkatkan laju alir produksi.
+              </p>
+              <div class="ops-specs-list">
+                <div class="ops-spec-item">
+                  <span class="title">Sumur Utama</span>
+                  <span class="value">Kinanti-1, Kinanti-3, Kinanti-5</span>
+                </div>
+                <div class="ops-spec-item">
+                  <span class="title">Teknologi Sumur</span>
+                  <span class="value">Directional & High-Angle Drilling</span>
+                </div>
+                <div class="ops-spec-item">
+                  <span class="title">Target Kedalaman</span>
+                  <span class="value">4,500 - 6,800 ft MD</span>
+                </div>
+                <div class="ops-spec-item">
+                  <span class="title">Karakteristik Reservoir</span>
+                  <span class="value">Sandstone Reservoir Basin</span>
+                </div>
+              </div>
+            </div>
+            <div class="ops-map-visual">
+              <div class="map-card-header">
+                <span style="font-weight:700; font-size:0.9rem; color:#ffffff;">Wellhead Cluster Kinanti</span>
+                <span class="map-status-pill">● ONLINE EXTENSION</span>
+              </div>
+              <div class="map-canvas-mock">
+                <div class="map-pin-pulse">
+                  <div class="pin-circle" style="background:#10b981;"></div>
+                  <div class="pin-label">KINANTI DRILLING SITE</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Tab Content 3: Facility -->
+        <div id="tab-facility" class="ops-tab-content">
+          <div class="ops-detail-grid">
+            <div class="ops-info">
+              <h4>Central Processing & Logistics</h4>
+              <p>
+                Minyak mentah yang diproduksikan dialirkan melalui pipa transfer tertutup menuju fasilitas pemisahan air dan gas (Central Gathering Station), lalu dikapalkan melalui titik serah resmi yang terintegrasi dengan pengawasan volume SKK Migas.
+              </p>
+              <div class="ops-specs-list">
+                <div class="ops-spec-item">
+                  <span class="title">Fasilitas Separasi</span>
+                  <span class="value">3-Phase Separation System</span>
+                </div>
+                <div class="ops-spec-item">
+                  <span class="title">Manajemen Emisi</span>
+                  <span class="value">Flare Gas Recovery Unit</span>
+                </div>
+                <div class="ops-spec-item">
+                  <span class="title">Kapasitas Tangki</span>
+                  <span class="value">Custom Storage Capacity</span>
+                </div>
+                <div class="ops-spec-item">
+                  <span class="title">Sistem Penyerahan</span>
+                  <span class="value">Custody Transfer Flow Meter</span>
+                </div>
+              </div>
+            </div>
+            <div class="ops-map-visual">
+              <div class="map-card-header">
+                <span style="font-weight:700; font-size:0.9rem; color:#ffffff;">Terminal Lifting & Custody</span>
+                <span class="map-status-pill">● SECURE TERMINAL</span>
+              </div>
+              <div class="map-canvas-mock">
+                <div class="map-pin-pulse">
+                  <div class="pin-circle" style="background:#f59e0b;"></div>
+                  <div class="pin-label">PASIR CPF & BARGE LIFTING</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </th:block>
+
+    </div>
+  </section>
+
+  <!-- HSE & Sustainability (Inspired by Amman & GEMS) -->
+  <section id="hse" class="section-padding">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-tag" th:text="#{hse.tag}">Tanggung Jawab Korporasi</span>
+        <h2 class="section-title" th:text="#{hse.title}">Keselamatan Kerja & Keberlanjutan Lingkungan</h2>
+        <p class="section-subtitle" th:text="#{hse.subtitle}">Prinsip Environmental, Social, and Governance (ESG) terintegrasi dalam setiap langkah operasi.</p>
+      </div>
+
+      <div class="sustainability-grid">
+        <div th:each="p : ${hsePillars}" class="hse-card"
+             th:classappend="${p.themeColor == 'red'} ? 'card-red' : (${p.themeColor == 'lime'} ? 'card-lime' : 'card-forest')">
+          <div class="hse-icon"
+               th:classappend="${p.themeColor == 'red'} ? 'icon-red' : (${p.themeColor == 'lime'} ? 'icon-lime' : 'icon-forest')"
+               th:text="${p.icon}">🛡️</div>
+          <div th:if="${p.metricHighlight != null and !p.metricHighlight.isEmpty()}" 
+               style="font-size:0.75rem; font-weight:800; text-transform:uppercase; letter-spacing:0.06em; margin-bottom:0.4rem; color:var(--pprl-green-forest);"
+               th:styleappend="${p.themeColor == 'red'} ? 'color:var(--pprl-red);' : ''"
+               th:text="${p.metricHighlight}">Zero LTI</div>
+          <h4 th:text="${#locale.language == 'en'} ? ${p.titleEn} : ${p.titleId}">Zero Lost Time Injury (LTI)</h4>
+          <p th:text="${#locale.language == 'en'} ? ${p.descriptionEn} : ${p.descriptionId}">Budaya keselamatan kerja proaktif dengan pengawasan harian, audit teratur, dan pelatihan keselamatan terpadu bagi ribuan tenaga kerja.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Governance & Compliance Section -->
+  <section id="governance" class="section-padding governance-section">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-tag" th:text="#{gov.tag}">Tata Kelola Korporasi</span>
+        <h2 class="section-title" th:text="#{gov.title}">Integritas & Kepatuhan Berstandar Internasional</h2>
+        <p class="section-subtitle" th:text="#{gov.subtitle}">Menjalankan operasi hulu migas berlandaskan prinsip Good Corporate Governance (GCG) dan pengawasan SKK Migas.</p>
+      </div>
+
+      <div class="governance-grid">
+        <div class="gov-card">
+          <div>
+            <div class="gov-badge-icon">⚖️</div>
+            <h4 th:text="#{gov.card1.title}">Transparansi & Akuntabilitas</h4>
+            <p th:text="#{gov.card1.desc}">Pelaporan berkala kepatuhan operasional, finansial, dan audit hulu migas kepada SKK Migas dan Kementerian ESDM.</p>
+          </div>
+          <span style="font-weight:700; font-size:0.85rem; color:var(--pprl-green-forest);">● Audit Kepatuhan Tahunan</span>
+        </div>
+
+        <div class="gov-card">
+          <div>
+            <div class="gov-badge-icon">📜</div>
+            <h4 th:text="#{gov.card2.title}">Kemitraan KKKS & Regulasi</h4>
+            <p th:text="#{gov.card2.desc}">Mematuhi seluruh regulasi ketenagakerjaan, perizinan AMDAL lingkungan, dan tata kelola pengadaan barang/jasa migas (PTK-007).</p>
+          </div>
+          <span style="font-weight:700; font-size:0.85rem; color:var(--pprl-green-forest);">● SKK Migas PTK-007 Verified</span>
+        </div>
+
+        <div class="gov-card" style="border-top:4px solid var(--pprl-red);">
+          <div>
+            <div class="gov-badge-icon" style="background:var(--pprl-red-light); color:var(--pprl-red);">🔔</div>
+            <h4 th:text="#{gov.card3.title}">Whistleblowing System (WBS)</h4>
+            <p th:text="#{gov.card3.desc}">Kanal independen dan rahasia bagi seluruh pemangku kepentingan untuk melaporkan indikasi kecurangan atau pelanggaran etika.</p>
+          </div>
+          <button class="gov-btn" data-open-modal="modal-wbs">
+            <span th:text="#{gov.btn.wbs}">Buka Portal Whistleblowing →</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Dynamic Latest News Section -->
+  <section id="news" class="section-padding" style="background-color: var(--slate-100);">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-tag" th:text="#{news.tag}">Kabar Terkini</span>
+        <h2 class="section-title" th:text="#{news.title}">Berita & Pengumuman Resmi</h2>
+        <p class="section-subtitle" th:text="#{news.subtitle}">Perkembangan operasional, rilis pers korporasi, dan kegiatan sosial terbaru.</p>
+      </div>
+
+      <div class="news-grid">
+        <article th:each="article : ${latestNews}" class="news-card">
+          <div class="news-img">
+            <img th:src="@{${article.imageUrl}}" src="/assets/hero_facility.jpg" th:alt="${article.titleId}">
+            <span class="news-badge" 
+                  th:classappend="${article.category == 'Operasional'} ? 'badge-red' : 'badge-green'"
+                  th:text="${article.category}">Operasional</span>
+          </div>
+          <div class="news-body">
+            <div class="news-date" th:text="${#temporals.format(article.publishedDate, 'dd MMMM yyyy')}">14 Oktober 2026</div>
+            <h3 class="news-title" th:text="${#locale.language == 'en'} ? ${article.titleEn} : ${article.titleId}">
+              PPRL Sukses Capai Target Lifting Semester I
+            </h3>
+            <p class="news-excerpt" th:text="${#locale.language == 'en'} ? ${article.summaryEn} : ${article.summaryId}">
+              Keberhasilan pengapalan minyak mentah hasil produksi Lapangan Kinanti mencatatkan efisiensi optimal.
+            </p>
+            <a th:href="@{/news/{id}(id=${article.id})}" class="read-more-link">
+              <span th:text="#{news.readmore}">Baca Selengkapnya</span> →
+            </a>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- Interactive Contact Section -->
+  <section id="contact-form-section" class="section-padding" style="background-color: #ffffff;">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-tag" th:text="#{contact.tag}">Komunikasi Terbuka</span>
+        <h2 class="section-title" th:text="#{contact.title}">Hubungi Tim PPRL</h2>
+        <p class="section-subtitle" th:text="#{contact.subtitle}">Silakan tinggalkan pesan untuk pertanyaan korporasi, kemitraan, atau informasi umum.</p>
+      </div>
+
+      <!-- Flash Message Feedback -->
+      <div th:if="${successMessage}" style="max-width:750px; margin:0 auto 1.5rem auto; background:#dcfce7; border:1px solid #86efac; color:#15803d; padding:1rem 1.25rem; border-radius:8px; font-weight:600;">
+        ✓ <span th:text="${successMessage}"></span>
+      </div>
+      <div th:if="${errorMessage}" style="max-width:750px; margin:0 auto 1.5rem auto; background:#fee2e2; border:1px solid #fca5a5; color:#b91c1c; padding:1rem 1.25rem; border-radius:8px; font-weight:600;">
+        ⚠ <span th:text="${errorMessage}"></span>
+      </div>
+
+      <div class="contact-card-wrapper" style="max-width:750px; margin:0 auto; background:var(--slate-50); border:1px solid var(--slate-200); border-radius:12px; padding:2rem 2.5rem; box-shadow:var(--shadow-md);">
+        <form th:action="@{/contact}" th:object="${contactForm}" method="post">
+          <div class="contact-form-grid">
+            <div>
+              <label style="display:block; font-size:0.85rem; font-weight:600; color:#334155; margin-bottom:0.35rem;" th:text="#{contact.form.name}">Nama Lengkap</label>
+              <input type="text" th:field="*{fullName}" required style="width:100%; padding:0.65rem 0.85rem; border:1px solid #cbd5e1; border-radius:6px; font-family:inherit; font-size:0.9rem;" placeholder="Nama Anda">
+            </div>
+            <div>
+              <label style="display:block; font-size:0.85rem; font-weight:600; color:#334155; margin-bottom:0.35rem;" th:text="#{contact.form.email}">Alamat Email</label>
+              <input type="email" th:field="*{email}" required style="width:100%; padding:0.65rem 0.85rem; border:1px solid #cbd5e1; border-radius:6px; font-family:inherit; font-size:0.9rem;" placeholder="email@perusahaan.com">
+            </div>
+          </div>
+
+          <div class="contact-form-grid">
+            <div>
+              <label style="display:block; font-size:0.85rem; font-weight:600; color:#334155; margin-bottom:0.35rem;" th:text="#{contact.form.phone}">Nomor Telepon</label>
+              <input type="tel" th:field="*{phone}" style="width:100%; padding:0.65rem 0.85rem; border:1px solid #cbd5e1; border-radius:6px; font-family:inherit; font-size:0.9rem;" placeholder="+62 812...">
+            </div>
+            <div>
+              <label style="display:block; font-size:0.85rem; font-weight:600; color:#334155; margin-bottom:0.35rem;" th:text="#{contact.form.subject}">Subjek Pesan</label>
+              <input type="text" th:field="*{subject}" required style="width:100%; padding:0.65rem 0.85rem; border:1px solid #cbd5e1; border-radius:6px; font-family:inherit; font-size:0.9rem;" placeholder="Subjek pertanyaan">
+            </div>
+          </div>
+
+          <div style="margin-bottom:1.5rem;">
+            <label style="display:block; font-size:0.85rem; font-weight:600; color:#334155; margin-bottom:0.35rem;" th:text="#{contact.form.message}">Isi Pesan</label>
+            <textarea th:field="*{message}" rows="4" required style="width:100%; padding:0.65rem 0.85rem; border:1px solid #cbd5e1; border-radius:6px; font-family:inherit; font-size:0.9rem;" placeholder="Tuliskan pesan Anda..."></textarea>
+          </div>
+
+          <button type="submit" class="btn-primary" style="width:100%; justify-content:center; padding:0.85rem; font-size:0.95rem;" th:text="#{contact.form.submit}">
+            Kirim Pesan Sekarang
+          </button>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- Corporate Footer Fragment -->
+  <footer th:replace="~{fragments/footer :: footer}"></footer>
+
+  <!-- Whistleblowing Modal Fragment -->
+  <div th:replace="~{fragments/wbs-modal :: modal}"></div>
+
+  <script th:src="@{/js/app.js}" src="/js/app.js"></script>
+</body>
+</html>

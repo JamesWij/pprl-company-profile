@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head></head>
+<body>
+
+  <!-- Topbar Fragment -->
+  <aside class="topbar" th:fragment="topbar" aria-label="Informasi Regulasi & Kepatuhan">
+    <div class="container topbar-container">
+      <div class="topbar-left">
+        <div class="kkks-badge">
+          <span class="dot"></span>
+          <span th:text="#{topbar.kkks}">KONTRAKTOR KONTRAK KERJA SAMA (KKKS) SKK MIGAS</span>
+        </div>
+        <a href="#modal-wbs" data-open-modal="modal-wbs" class="topbar-hotline" style="display:inline-flex; align-items:center; gap:0.35rem; color:#94a3b8; cursor:pointer;" title="Laporkan Pelanggaran">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+          <span th:text="#{topbar.hotline}">Whistleblowing System: 0800-1-PPRL-ETHICS</span>
+        </a>
+      </div>
+      <div class="topbar-right">
+        <div class="lang-switch" role="group" aria-label="Language Selector">
+          <a th:href="@{/(lang='id')}" 
+             data-lang="id"
+             th:classappend="${#locale.language == 'id' or #locale.language == 'in' or #locale.language == null or currentLang == 'id' or currentLang == 'in' or currentLang == null} ? 'active' : ''" 
+             class="lang-btn" aria-label="Bahasa Indonesia">ID</a>
+          <a th:href="@{/(lang='en')}" 
+             data-lang="en"
+             th:classappend="${#locale.language == 'en' or currentLang == 'en'} ? 'active' : ''" 
+             class="lang-btn" aria-label="English">EN</a>
+        </div>
+      </div>
+    </div>
+  </aside>
+
+  <!-- Sticky Navbar Fragment -->
+  <header class="site-header" th:fragment="navbar">
+    <div class="container nav-container">
+      <a th:href="@{/}" class="logo-link" aria-label="Beranda PPRL">
+        <img th:src="@{/assets/logo_clean_transparent.png}" src="/assets/logo_clean_transparent.png" alt="PPRL Logo" class="header-logo-image">
+        <div class="logo-text-group">
+          <div class="logo-brand">PPRL<span class="dot">.</span></div>
+          <div class="logo-sub">Pasir Petroleum Resources</div>
+        </div>
+      </a>
+
+      <!-- Desktop Nav -->
+      <nav class="main-nav" aria-label="Navigasi Utama">
+        <div class="nav-item">
+          <a th:href="@{/#about}" class="nav-link">
+            <span th:text="#{nav.about}">Tentang Kami</span>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"></polyline></svg>
+          </a>
+          <div class="dropdown-menu">
+            <a th:href="@{/#about}" class="dropdown-item" th:text="#{nav.about.overview}">Sekilas Perusahaan</a>
+            <a th:href="@{/#vision}" class="dropdown-item" th:text="#{nav.about.vision}">Visi, Misi & Nilai Inti</a>
+            <a th:href="@{/#leadership}" class="dropdown-item" th:text="#{nav.about.leadership}">Dewan Direksi & Manajemen</a>
+            <a th:href="@{/#skkmigas}" class="dropdown-item" th:text="#{nav.about.skk}">Kemitraan SKK Migas</a>
+          </div>
+        </div>
+
+        <div class="nav-item">
+          <a th:href="@{/#operations}" class="nav-link">
+            <span th:text="#{nav.operations}">Operasi & Aset</span>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"></polyline></svg>
+          </a>
+          <div class="dropdown-menu">
+            <a th:href="@{/#operations}" data-switch-tab="tab-blok-pasir" class="dropdown-item" th:text="#{nav.operations.block}">Wilayah Kerja Blok Pasir</a>
+            <a th:href="@{/#operations}" data-switch-tab="tab-kinanti" class="dropdown-item" th:text="#{nav.operations.kinanti}">Lapangan Kinanti</a>
+            <a th:href="@{/#operations}" data-switch-tab="tab-facility" class="dropdown-item" th:text="#{nav.operations.facility}">Fasilitas Pemrosesan & Lifting</a>
+          </div>
+        </div>
+
+        <div class="nav-item">
+          <a th:href="@{/#hse}" class="nav-link">
+            <span th:text="#{nav.hse}">K3LL & Keberlanjutan</span>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"></polyline></svg>
+          </a>
+          <div class="dropdown-menu">
+            <a th:href="@{/#hse-policy}" class="dropdown-item" th:text="#{nav.hse.policy}">Kebijakan K3LL (HSE)</a>
+            <a th:href="@{/#hse-env}" class="dropdown-item" th:text="#{nav.hse.env}">Inisiatif ESG & Lingkungan</a>
+            <a th:href="@{/#hse-community}" class="dropdown-item" th:text="#{nav.hse.community}">Pemberdayaan Masyarakat Paser</a>
+          </div>
+        </div>
+
+        <div class="nav-item">
+          <a th:href="@{/#governance}" class="nav-link">
+            <span th:text="#{nav.governance}">Tata Kelola</span>
+          </a>
+        </div>
+
+        <div class="nav-item">
+          <a th:href="@{/#news}" class="nav-link">
+            <span th:text="#{nav.news}">Berita & Media</span>
+          </a>
+        </div>
+
+        <div class="nav-item">
+          <a th:href="@{/#contact}" class="nav-link">
+            <span th:text="#{nav.contact}">Hubungi Kami</span>
+          </a>
+        </div>
+      </nav>
+
+      <div class="header-action">
+        <a th:href="@{/#contact}" class="btn-primary" th:text="#{nav.btn.contact}">Kontak Kantor</a>
+      </div>
+
+      <!-- Mobile Menu Hamburger Button -->
+      <button class="mobile-drawer-toggle" id="mobileNavToggle" aria-label="Buka Menu Navigasi" aria-expanded="false">
+        <svg class="hamburger-icon" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
+          <line x1="3" y1="6" x2="21" y2="6"></line>
+          <line x1="3" y1="12" x2="21" y2="12"></line>
+          <line x1="3" y1="18" x2="21" y2="18"></line>
+        </svg>
+        <svg class="close-icon" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" style="display:none;">
+          <line x1="18" y1="6" x2="6" y2="18"></line>
+          <line x1="6" y1="6" x2="18" y2="18"></line>
+        </svg>
+      </button>
+    </div>
+  </header>
+
+</body>
+</html>

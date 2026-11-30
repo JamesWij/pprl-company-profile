@@ -1,0 +1,410 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dashboard | PPRL Admin CMS</title>
+  
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Outfit:wght@600;700;800&display=swap" rel="stylesheet">
+  
+  <link rel="stylesheet" th:href="@{/css/admin.css}" href="/css/admin.css">
+  <link rel="icon" type="image/png" th:href="@{/assets/logo_cropped.png}">
+</head>
+<body>
+
+  <!-- Sidebar -->
+  <aside th:replace="~{fragments/admin-sidebar :: sidebar('dashboard')}"></aside>
+
+  <!-- Main Content Area -->
+  <main class="admin-main">
+    
+    <!-- Top Bar -->
+    <header class="admin-topbar">
+      <div class="topbar-title-group">
+        <button type="button" class="admin-mobile-toggle" onclick="openAdminSidebar()" aria-label="Buka Menu Navigasi">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><line x1="3" y1="6" x2="21" y2="6"></line><line x1="3" y1="12" x2="21" y2="12"></line><line x1="3" y1="18" x2="21" y2="18"></line></svg>
+        </button>
+        <div class="topbar-title-wrapper">
+          <h1 class="page-title">Executive Dashboard</h1>
+          <p class="page-subtitle">Ringkasan status operasional website dan komunikasi korporat PPRL</p>
+        </div>
+      </div>
+
+      <div class="topbar-actions">
+        <a th:href="@{/admin/news/new}" class="btn-primary">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+            <line x1="12" y1="5" x2="12" y2="19"></line>
+            <line x1="5" y1="12" x2="19" y2="12"></line>
+          </svg>
+          <span>Tulis Berita Baru</span>
+        </a>
+      </div>
+    </header>
+
+    <div class="admin-content">
+
+      <!-- KPI Stat Cards Grid -->
+      <div class="stats-grid">
+        <div class="stat-card">
+          <div class="stat-icon icon-green">📰</div>
+          <div class="stat-content">
+            <div class="stat-value" th:text="${totalNews}">3</div>
+            <div class="stat-label">Artikel Berita Terpublikasi</div>
+          </div>
+        </div>
+
+        <div class="stat-card">
+          <div class="stat-icon icon-red">✉️</div>
+          <div class="stat-content">
+            <div class="stat-value" th:text="${unreadInquiries}">0</div>
+            <div class="stat-label">Pesan Belum Dibaca</div>
+          </div>
+        </div>
+
+        <div class="stat-card">
+          <div class="stat-icon icon-slate">📥</div>
+          <div class="stat-content">
+            <div class="stat-value" th:text="${totalInquiries}">0</div>
+            <div class="stat-label">Total Pesan Masuk</div>
+          </div>
+        </div>
+
+        <div class="stat-card">
+          <div class="stat-icon icon-green">⚡</div>
+          <div class="stat-content">
+            <div class="stat-value" th:text="${metrics.size()}">4</div>
+            <div class="stat-label">Metrik Beranda Aktif</div>
+          </div>
+        </div>
+
+        <div class="stat-card">
+          <div class="stat-icon icon-slate">🗺️</div>
+          <div class="stat-content">
+            <div class="stat-value" th:text="${totalFacilities}">3</div>
+            <div class="stat-label">Fasilitas & Peta Operasi</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Live Ribbon Metrics Overview -->
+      <div class="card">
+        <div class="card-header">
+          <h2 class="card-title">Metrik Live di Beranda Publik</h2>
+          <a th:href="@{/admin/metrics}" class="btn-secondary btn-sm">
+            <span>Kelola Metrik</span>
+            <span>→</span>
+          </a>
+        </div>
+        <div class="card-body">
+          <div class="live-metrics-grid">
+            <div th:each="m : ${metrics}" class="live-metric-box">
+              <div class="live-metric-key" th:text="${m.metricKey}">KEY</div>
+              <div class="live-metric-val">
+                <span th:text="${m.value}">5.2M+</span>
+                <span class="unit" th:text="${m.unitId}">Jam</span>
+              </div>
+              <div class="live-metric-label" th:text="${m.labelId}">Label</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- HSE, Leadership, and Facilities Quick Management Row -->
+      <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(280px, 1fr)); gap:1.5rem; margin-bottom:2rem;">
+        
+        <!-- HSE Card -->
+        <div class="card" style="margin-bottom:0;">
+          <div class="card-header">
+            <div>
+              <h2 class="card-title">Keselamatan Kerja (HSE)</h2>
+              <span style="font-size:0.8rem; color:#64748b;" th:text="${totalHse} + ' Pilar ESG Terdaftar'">3 Pilar</span>
+            </div>
+            <a th:href="@{/admin/hse}" class="btn-secondary btn-sm">
+              <span>Kelola HSE</span>
+              <span>→</span>
+            </a>
+          </div>
+          <div class="card-body" style="padding:1.25rem 1.75rem;">
+            <p style="font-size:0.875rem; color:#475569; line-height:1.5; margin-bottom:1rem;">
+              Konfigurasi komitmen Zero Lost Time Injury (LTI), sertifikasi lingkungan ISO 14001, audit K3LL, dan program CSR pemberdayaan warga Paser.
+            </p>
+            <div style="display:flex; gap:0.5rem; flex-wrap:wrap;">
+              <span class="badge badge-published">🛡️ Zero LTI</span>
+              <span class="badge badge-published">🌱 ISO 14001</span>
+              <span class="badge badge-published">🤝 CSR Paser</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Leadership Card -->
+        <div class="card" style="margin-bottom:0;">
+          <div class="card-header">
+            <div>
+              <h2 class="card-title">Dewan Direksi & Manajemen</h2>
+              <span style="font-size:0.8rem; color:#64748b;" th:text="${totalLeaders} + ' Anggota Direksi / Manajemen'">3 Anggota</span>
+            </div>
+            <a th:href="@{/admin/leadership}" class="btn-secondary btn-sm">
+              <span>Kelola Direksi</span>
+              <span>→</span>
+            </a>
+          </div>
+          <div class="card-body" style="padding:1.25rem 1.75rem;">
+            <p style="font-size:0.875rem; color:#475569; line-height:1.5; margin-bottom:1rem;">
+              Atur profil dewan direksi, divisi operasional & subsurface, pimpinan K3LL, foto/avatar pimpinan, dan profil eksekutif.
+            </p>
+            <div style="display:flex; gap:0.5rem; flex-wrap:wrap;">
+              <span class="badge badge-info">Executive Leadership</span>
+              <span class="badge badge-draft">Operations</span>
+              <span class="badge badge-published">SKK Migas Liaison</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Facilities & Maps Card -->
+        <div class="card" style="margin-bottom:0;">
+          <div class="card-header">
+            <div>
+              <h2 class="card-title">Fasilitas & Peta Operasi</h2>
+              <span style="font-size:0.8rem; color:#64748b;" th:text="${totalFacilities} + ' Fasilitas / Wilayah Kerja'">3 Lokasi</span>
+            </div>
+            <a th:href="@{/admin/facilities}" class="btn-secondary btn-sm">
+              <span>Kelola Peta</span>
+              <span>→</span>
+            </a>
+          </div>
+          <div class="card-body" style="padding:1.25rem 1.75rem;">
+            <p style="font-size:0.875rem; color:#475569; line-height:1.5; margin-bottom:1rem;">
+              Ubah link embed Google Maps interaktif, spesifikasi teknis sumur Kinanti, lifting terminal, dan tab konsesi Blok Pasir.
+            </p>
+            <div style="display:flex; gap:0.5rem; flex-wrap:wrap;">
+              <span class="badge badge-published">🗺️ Google Maps Embed</span>
+              <span class="badge badge-published">📍 Kinanti Cluster</span>
+              <span class="badge badge-info">Barge Lifting</span>
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Recent Inquiries Section -->
+      <div class="card">
+        <div class="card-header">
+          <div>
+            <h2 class="card-title">Pesan Masuk Terbaru (Inbox)</h2>
+            <p style="font-size:0.8rem; color:#64748b; margin-top:0.2rem;">Klik baris atau tombol detail untuk membaca pesan lengkap</p>
+          </div>
+          <a th:href="@{/admin/inquiries}" class="btn-secondary btn-sm">
+            <span>Lihat Semua Pesan</span>
+            <span>→</span>
+          </a>
+        </div>
+        <div class="card-body p-0">
+          <div class="table-responsive">
+            <table class="admin-table">
+              <thead>
+                <tr>
+                  <th style="width:130px;">Waktu</th>
+                  <th style="width:170px;">Pengirim</th>
+                  <th style="width:180px;">Email</th>
+                  <th>Subjek</th>
+                  <th style="width:120px;">Status</th>
+                  <th style="width:130px; text-align:right;">Aksi</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr th:if="${recentInquiries.empty}">
+                  <td colspan="6" style="text-align:center; padding:3rem 1.5rem; color:#94a3b8;">
+                    Belum ada pesan masuk dari formulir kontak website.
+                  </td>
+                </tr>
+                <tr th:each="inq : ${recentInquiries}" 
+                    class="clickable-row"
+                    th:onclick="openInquiryModal(this)"
+                    th:data-id="${inq.id}"
+                    th:data-sender="${inq.fullName}"
+                    th:data-email="${inq.email}"
+                    th:data-phone="${inq.phone}"
+                    th:data-subject="${inq.subject}"
+                    th:data-message="${inq.message}"
+                    th:data-status="${inq.status}"
+                    th:data-time="${#temporals.format(inq.createdAt, 'dd MMM yyyy, HH:mm')} + ' WIB'">
+                  
+                  <td style="font-size:0.8rem; color:#64748b;" th:text="${#temporals.format(inq.createdAt, 'dd MMM yyyy HH:mm')}">Date</td>
+                  <td style="font-weight:700; color:#0f172a;" th:text="${inq.fullName}">Nama</td>
+                  <td>
+                    <a th:href="'mailto:' + ${inq.email}" th:text="${inq.email}" 
+                       style="color:var(--admin-accent-green); text-decoration:none;" 
+                       onclick="event.stopPropagation();">email</a>
+                  </td>
+                  <td>
+                    <span class="inquiry-link" th:text="${inq.subject}">Subjek</span>
+                  </td>
+                  <td>
+                    <span th:if="${inq.status == 'UNREAD'}" class="badge badge-draft">● Belum Dibaca</span>
+                    <span th:if="${inq.status == 'READ'}" class="badge badge-published">✓ Dibaca</span>
+                    <span th:if="${inq.status == 'RESPONDED'}" class="badge badge-info">Dibalas</span>
+                  </td>
+                  <td style="text-align:right; white-space:nowrap;">
+                    <button type="button" class="btn-secondary btn-sm" onclick="event.stopPropagation(); openInquiryModal(this.closest('tr'))">
+                      <span>Detail</span>
+                      <span>→</span>
+                    </button>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </main>
+
+  <!-- Modal Detail Inquiry Popup -->
+  <div id="inquiryDetailModal" class="admin-modal-backdrop" onclick="closeInquiryModal(event)">
+    <div class="admin-modal-content" onclick="event.stopPropagation()">
+      
+      <div class="admin-modal-header">
+        <div>
+          <div style="font-size:0.75rem; font-weight:700; color:#64748b; text-transform:uppercase; letter-spacing:0.05em; margin-bottom:0.25rem;">
+            Rincian Pesan Masuk
+          </div>
+          <h3 id="modalSubject" class="admin-modal-title">Subjek Pesan</h3>
+        </div>
+        <button type="button" class="admin-modal-close" onclick="closeInquiryModal()">&times;</button>
+      </div>
+
+      <div class="admin-modal-body">
+        
+        <!-- Sender Box -->
+        <div style="background:#f8fafc; border:1px solid #e2e8f0; border-radius:10px; padding:1.25rem; margin-bottom:1.5rem; display:flex; align-items:center; justify-content:space-between; gap:1rem; flex-wrap:wrap;">
+          <div style="display:flex; align-items:center; gap:0.85rem;">
+            <div id="modalAvatar" style="width:44px; height:44px; border-radius:50%; background:#e0f2fe; color:#0284c7; display:flex; align-items:center; justify-content:center; font-weight:800; font-size:1.15rem; flex-shrink:0;">
+              B
+            </div>
+            <div>
+              <div id="modalSender" style="font-weight:800; font-size:1.05rem; color:#0f172a;">Nama Pengirim</div>
+              <div style="font-size:0.85rem; color:#64748b; margin-top:0.2rem;">
+                <span id="modalEmail" style="color:var(--admin-accent-green); font-weight:600;">email@domain.com</span>
+                <span id="modalPhoneWrapper" style="margin-left:0.75rem;">• 📞 <span id="modalPhone">phone</span></span>
+              </div>
+            </div>
+          </div>
+
+          <div style="text-align:right;">
+            <span id="modalStatusBadge" class="badge badge-published">Status</span>
+            <div id="modalTime" style="font-size:0.8rem; color:#64748b; margin-top:0.35rem;">21 Okt 2026, 15:00</div>
+          </div>
+        </div>
+
+        <!-- Message Box -->
+        <div style="margin-bottom:0.5rem;">
+          <div style="font-size:0.8rem; font-weight:700; color:#475569; text-transform:uppercase; letter-spacing:0.04em; margin-bottom:0.5rem;">
+            Isi Pesan:
+          </div>
+          <div id="modalMessage" style="background:#ffffff; border:1px solid #e2e8f0; border-radius:8px; padding:1.25rem; font-size:0.95rem; line-height:1.65; color:#1e293b; white-space:pre-wrap; min-height:120px; max-height:300px; overflow-y:auto;">
+            Pesan lengkap...
+          </div>
+        </div>
+
+      </div>
+
+      <div class="admin-modal-footer">
+        <div style="display:flex; gap:0.6rem; align-items:center; flex-wrap:wrap;">
+          <a id="modalMailtoLink" href="#" class="btn-primary btn-sm">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path>
+              <polyline points="22,6 12,13 2,6"></polyline>
+            </svg>
+            <span>Balas via Email</span>
+          </a>
+          <a id="modalFullDetailLink" href="#" class="btn-secondary btn-sm">
+            <span>Buka Halaman Lengkap</span>
+            <span>↗</span>
+          </a>
+        </div>
+
+        <div>
+          <button type="button" class="btn-secondary btn-sm" onclick="closeInquiryModal()">
+            Tutup
+          </button>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <script>
+    function openInquiryModal(rowElement) {
+      if (!rowElement) return;
+      
+      const id = rowElement.dataset.id;
+      const sender = rowElement.dataset.sender || 'Pengirim';
+      const email = rowElement.dataset.email || '-';
+      const phone = rowElement.dataset.phone || '';
+      const subject = rowElement.dataset.subject || 'Tanpa Subjek';
+      const message = rowElement.dataset.message || '-';
+      const status = rowElement.dataset.status || 'UNREAD';
+      const time = rowElement.dataset.time || '';
+
+      document.getElementById('modalSubject').textContent = subject;
+      document.getElementById('modalSender').textContent = sender;
+      document.getElementById('modalAvatar').textContent = sender.trim().charAt(0).toUpperCase() || 'P';
+      document.getElementById('modalEmail').textContent = email;
+      document.getElementById('modalTime').textContent = time;
+      document.getElementById('modalMessage').textContent = message;
+
+      const phoneWrapper = document.getElementById('modalPhoneWrapper');
+      if (phone && phone.trim() !== '') {
+        document.getElementById('modalPhone').textContent = phone;
+        phoneWrapper.style.display = 'inline';
+      } else {
+        phoneWrapper.style.display = 'none';
+      }
+
+      // Status badge styling
+      const badge = document.getElementById('modalStatusBadge');
+      if (status === 'UNREAD') {
+        badge.className = 'badge badge-draft';
+        badge.textContent = '● Belum Dibaca';
+      } else if (status === 'RESPONDED') {
+        badge.className = 'badge badge-info';
+        badge.textContent = 'Dibalas';
+      } else {
+        badge.className = 'badge badge-published';
+        badge.textContent = '✓ Dibaca';
+      }
+
+      // Mailto link
+      document.getElementById('modalMailtoLink').href = 'mailto:' + encodeURIComponent(email) + '?subject=' + encodeURIComponent('Re: ' + subject);
+      
+      // Full detail link
+      document.getElementById('modalFullDetailLink').href = '/admin/inquiries/' + id;
+
+      // Show modal
+      const modal = document.getElementById('inquiryDetailModal');
+      modal.classList.add('active');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeInquiryModal(event) {
+      if (event && event.target && event.target !== event.currentTarget) return;
+      const modal = document.getElementById('inquiryDetailModal');
+      if (modal) {
+        modal.classList.remove('active');
+        document.body.style.overflow = '';
+      }
+    }
+
+    // Keyboard ESC listener
+    document.addEventListener('keydown', function(e) {
+      if (e.key === 'Escape') {
+        closeInquiryModal();
+      }
+    });
+  </script>
+
+</body>
+</html>

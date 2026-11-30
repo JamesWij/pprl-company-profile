@@ -1,0 +1,643 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PPRL - Pasir Petroleum Resources Limited | KKKS SKK Migas</title>
+  <meta name="description" content="Website Corporate Resmi Pasir Petroleum Resources Limited (PPRL) - Kontraktor Kontrak Kerja Sama (KKKS) Pengelola Blok Pasir, Kalimantan Timur.">
+  
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&family=Outfit:wght@500;600;700;800&family=Work+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- Topbar -->
+  <aside class="topbar" aria-label="Informasi Regulasi & Kepatuhan">
+    <div class="container topbar-container">
+      <div class="topbar-left">
+        <div class="kkks-badge">
+          <span class="dot"></span>
+          <span data-i18n="kkksBadge">KONTRAKTOR KONTRAK KERJA SAMA (KKKS) SKK MIGAS</span>
+        </div>
+        <a href="#modal-wbs" data-open-modal="modal-wbs" class="topbar-hotline" style="display:inline-flex; align-items:center; gap:0.35rem; color:#94a3b8; cursor:pointer;" title="Laporkan Pelanggaran">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+          <span data-i18n="hotline">Whistleblowing System: 0800-1-PPRL-ETHICS</span>
+        </a>
+      </div>
+      <div class="topbar-right">
+        <div class="lang-switch" role="group" aria-label="Language Selector">
+          <button class="lang-btn active" data-lang="id" aria-label="Bahasa Indonesia">ID</button>
+          <button class="lang-btn" data-lang="en" aria-label="English">EN</button>
+        </div>
+      </div>
+    </div>
+  </aside>
+
+  <!-- Sticky Header / Navbar -->
+  <header class="site-header">
+    <div class="container nav-container">
+      <a href="#" class="logo-link" aria-label="Beranda PPRL">
+        <img src="assets/logo_clean_transparent.png" alt="PPRL Logo" class="header-logo-image">
+        <div class="logo-text-group">
+          <div class="logo-brand">PPRL<span class="dot">.</span></div>
+          <div class="logo-sub">Pasir Petroleum Resources</div>
+        </div>
+      </a>
+
+      <!-- Desktop Nav -->
+      <nav class="main-nav" aria-label="Navigasi Utama">
+        <div class="nav-item">
+          <a href="#about" class="nav-link">
+            <span data-i18n="navAbout">Tentang Kami</span>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"></polyline></svg>
+          </a>
+          <div class="dropdown-menu">
+            <a href="#about" class="dropdown-item">Sekilas Perusahaan</a>
+            <a href="#vision" class="dropdown-item">Visi, Misi & Nilai Inti</a>
+            <a href="#leadership" class="dropdown-item">Dewan Direksi & Manajemen</a>
+            <a href="#skkmigas" class="dropdown-item">Kemitraan SKK Migas</a>
+          </div>
+        </div>
+
+        <div class="nav-item">
+          <a href="#operations" class="nav-link">
+            <span data-i18n="navOperations">Operasi & Aset</span>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"></polyline></svg>
+          </a>
+          <div class="dropdown-menu">
+            <a href="#operations" data-switch-tab="tab-blok-pasir" class="dropdown-item">Wilayah Kerja Blok Pasir</a>
+            <a href="#operations" data-switch-tab="tab-kinanti" class="dropdown-item">Lapangan Kinanti</a>
+            <a href="#operations" data-switch-tab="tab-facility" class="dropdown-item">Fasilitas Pemrosesan & Lifting</a>
+          </div>
+        </div>
+
+        <div class="nav-item">
+          <a href="#hse" class="nav-link">
+            <span data-i18n="navHSE">K3LL & Keberlanjutan</span>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"></polyline></svg>
+          </a>
+          <div class="dropdown-menu">
+            <a href="#hse" class="dropdown-item">Kebijakan K3LL (HSE)</a>
+            <a href="#hse-env" class="dropdown-item">Inisiatif ESG & Lingkungan</a>
+            <a href="#hse-community" class="dropdown-item">Pemberdayaan Masyarakat Paser</a>
+          </div>
+        </div>
+
+        <div class="nav-item">
+          <a href="#governance" class="nav-link">
+            <span data-i18n="navGovernance">Tata Kelola</span>
+          </a>
+        </div>
+
+        <div class="nav-item">
+          <a href="#news" class="nav-link">
+            <span data-i18n="navNews">Berita & Media</span>
+          </a>
+        </div>
+
+        <div class="nav-item">
+          <a href="#contact" class="nav-link">
+            <span data-i18n="navContact">Hubungi Kami</span>
+          </a>
+        </div>
+      </nav>
+
+      <div class="header-action">
+        <a href="#contact" class="btn-primary" data-i18n="navBtnContact">Kontak Kantor</a>
+      </div>
+
+      <!-- Mobile Menu Hamburger Button -->
+      <button class="mobile-drawer-toggle" id="mobileNavToggle" aria-label="Buka Menu Navigasi" aria-expanded="false">
+        <svg class="hamburger-icon" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
+          <line x1="3" y1="6" x2="21" y2="6"></line>
+          <line x1="3" y1="12" x2="21" y2="12"></line>
+          <line x1="3" y1="18" x2="21" y2="18"></line>
+        </svg>
+        <svg class="close-icon" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" style="display:none;">
+          <line x1="18" y1="6" x2="6" y2="18"></line>
+          <line x1="6" y1="6" x2="18" y2="18"></line>
+        </svg>
+      </button>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section class="hero-section">
+    <div class="hero-background">
+      <img src="assets/hero_facility.jpg" onerror="this.onerror=null; this.src='assets/hero_facility.jpg';" alt="Fasilitas Produksi Minyak dan Gas PPRL di Kalimantan Timur">
+    </div>
+    <div class="hero-overlay"></div>
+    <div class="container hero-content">
+      <div class="hero-tag">
+        <span style="display:inline-block; width:8px; height:8px; background:var(--gold-400); border-radius:50%;"></span>
+        <span data-i18n="heroTag">Energi Hulu Migas Berkelanjutan</span>
+      </div>
+      <h1 class="hero-title" data-i18n="heroTitle">
+        Mendorong Ketahanan Energi Indonesia di <span class="highlight">Blok Pasir</span>
+      </h1>
+      <p class="hero-desc" data-i18n="heroDesc">
+        Pasir Petroleum Resources Limited (PPRL) berkomitmen menjalankan eksplorasi dan produksi minyak bumi dengan standar keselamatan kelas dunia, kepatuhan regulasi, dan tanggung jawab lingkungan di Kalimantan Timur.
+      </p>
+      <div class="hero-buttons">
+        <a href="#operations" class="btn-primary" data-i18n="heroBtnExplore">Jelajahi Operasi Kami</a>
+        <a href="#hse" class="btn-outline" data-i18n="heroBtnReport">Laporan Keberlanjutan</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Metrics Ribbon -->
+  <div class="container">
+    <div class="metrics-ribbon">
+      <div class="metrics-grid">
+        <div class="metric-card">
+          <div class="metric-value">
+            <span data-i18n="metric1Val">5.2M+</span>
+            <span class="metric-unit" data-i18n="metric1Unit">Jam</span>
+          </div>
+          <div class="metric-label" data-i18n="metric1Lbl">Jam Kerja Selamat (Zero LTI)</div>
+        </div>
+
+        <div class="metric-card">
+          <div class="metric-value red">
+            <span data-i18n="metric2Val">1,240</span>
+            <span class="metric-unit" data-i18n="metric2Unit">km²</span>
+          </div>
+          <div class="metric-label" data-i18n="metric2Lbl">Wilayah Konsesi Blok Pasir</div>
+        </div>
+
+        <div class="metric-card">
+          <div class="metric-value">
+            <span data-i18n="metric3Val">100%</span>
+            <span class="metric-unit" data-i18n="metric3Unit">Patuh</span>
+          </div>
+          <div class="metric-label" data-i18n="metric3Lbl">Kepatuhan Regulasi SKK Migas</div>
+        </div>
+
+        <div class="metric-card">
+          <div class="metric-value red">
+            <span data-i18n="metric4Val">ISO</span>
+            <span class="metric-unit" data-i18n="metric4Unit">14001/45001</span>
+          </div>
+          <div class="metric-label" data-i18n="metric4Lbl">Sertifikasi Standar Global</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- About Section -->
+  <section id="about" class="section-padding">
+    <div class="container">
+      <div class="about-grid">
+        <div class="about-narrative">
+          <span class="section-tag" data-i18n="aboutTag">Siapa Kami</span>
+          <h2 class="section-title" data-i18n="aboutTitle">Pilar Eksplorasi & Produksi Migas Nasional</h2>
+          <p data-i18n="aboutP1">
+            Pasir Petroleum Resources Limited (PPRL) beroperasi sebagai Kontraktor Kontrak Kerja Sama (KKKS) yang bermitra dengan SKK Migas untuk mengoptimalkan potensi hidrokarbon di wilayah cekungan strategis Kalimantan Timur.
+          </p>
+          <p data-i18n="aboutP2">
+            Sejak penandatanganan Production Sharing Contract (PSC) dan penemuan cadangan komersial melalui sumur eksplorasi Kinanti, kami terus berinvestasi pada teknologi pengeboran modern dan pemberdayaan masyarakat lokal.
+          </p>
+
+          <div class="feature-list">
+            <div class="feature-item">
+              <div class="feature-icon">✓</div>
+              <div class="feature-text">
+                <h4 data-i18n="feat1Title">Kepatuhan Good Corporate Governance</h4>
+                <p data-i18n="feat1Desc">Transparansi penuh dalam setiap rantai nilai operasional dan komersial.</p>
+              </div>
+            </div>
+
+            <div class="feature-item">
+              <div class="feature-icon">✓</div>
+              <div class="feature-text">
+                <h4 data-i18n="feat2Title">Keselamatan Kerja Tanpa Kompromi</h4>
+                <p data-i18n="feat2Desc">Penerapan prinsip Zero Harm untuk seluruh personil dan mitra kerja.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="about-card-banner">
+          <img src="assets/hero_facility.jpg" onerror="this.onerror=null; this.src='assets/hero_facility.jpg';" alt="Operasional Blok Pasir">
+          <div class="about-card-badge">
+            <h5 data-i18n="aboutBadgeH">Blok Pasir, Kalimantan Timur</h5>
+            <p data-i18n="aboutBadgeP">Pusat operasi hulu migas terintegrasi mencakup eksplorasi, pemrosesan, dan lifting.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Vision & Mission Sub-section -->
+      <div id="vision" class="vision-grid">
+        <div class="vision-card">
+          <h4 data-i18n="visionTitle">Visi Kami</h4>
+          <p data-i18n="visionDesc">Menjadi Kontraktor Kontrak Kerja Sama (KKKS) hulu migas terpercaya berkelas dunia yang berkontribusi nyata pada ketahanan energi nasional dan kemakmuran masyarakat Kalimantan Timur.</p>
+        </div>
+        <div class="vision-card red-top">
+          <h4 data-i18n="missionTitle">Misi Kami</h4>
+          <p data-i18n="missionDesc">Melaksanakan eksplorasi dan eksploitasi migas secara efisien, aman (Zero LTI), mematuhi prinsip GCG serta ramah lingkungan dengan memberdayakan potensi SDM dan vendor lokal.</p>
+        </div>
+      </div>
+
+      <!-- Leadership Sub-section -->
+      <div id="leadership" class="leadership-section">
+        <div class="section-header" style="margin-bottom:2.5rem;">
+          <span class="section-tag" data-i18n="leadTag">Kepemimpinan</span>
+          <h2 class="section-title" style="font-size:2rem;" data-i18n="leadTitle">Dewan Direksi & Manajemen</h2>
+          <p class="section-subtitle" data-i18n="leadSub">Didukung oleh para profesional berpengalaman puluhan tahun di industri hulu migas nasional dan internasional.</p>
+        </div>
+
+        <div class="leadership-grid">
+          <div class="leader-card">
+            <div class="leader-avatar">DR</div>
+            <h5>Board of Directors</h5>
+            <div class="leader-role">Executive Leadership</div>
+            <p class="leader-desc">Memimpin strategi korporasi, tata kelola portofolio aset PSC, dan ekspansi investasi hulu migas.</p>
+          </div>
+
+          <div class="leader-card">
+            <div class="leader-avatar" style="background:var(--pprl-red-light); color:var(--pprl-red); border-color:var(--pprl-red-border);">OP</div>
+            <h5>Operations & Subsurface</h5>
+            <div class="leader-role">Field & Reservoir Management</div>
+            <p class="leader-desc">Mengawasi pengeboran lapangan Kinanti, optimasi sumur migas, dan efisiensi lifting berkala.</p>
+          </div>
+
+          <div id="skkmigas" class="leader-card">
+            <div class="leader-avatar" style="background:var(--pprl-green-lime-light); color:var(--pprl-green-forest); border-color:var(--pprl-green-lime);">HS</div>
+            <h5>HSE & Regulatory Compliance</h5>
+            <div class="leader-role">SKK Migas Liaison & K3LL</div>
+            <p class="leader-desc">Menjamin kepatuhan standar keselamatan kerja Zero Harm, AMDAL lingkungan, dan hubungan pemangku kepentingan.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Operations & Assets (Interactive Tabs) -->
+  <section id="operations" class="section-padding operations-section">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-tag" data-i18n="opsTag">Portofolio Strategis</span>
+        <h2 class="section-title" data-i18n="opsTitle">Wilayah Kerja & Fasilitas Operasional</h2>
+        <p class="section-subtitle" data-i18n="opsSubtitle">Pengelolaan aset hulu migas berstandar internasional dari sumur hingga titik serah komersial.</p>
+      </div>
+
+      <!-- Tabs Navigation -->
+      <div class="ops-tabs">
+        <button class="ops-tab-btn active" data-tab="tab-blok-pasir" data-i18n="tab1">Blok Pasir Overview</button>
+        <button class="ops-tab-btn" data-tab="tab-kinanti" data-i18n="tab2">Lapangan Kinanti</button>
+        <button class="ops-tab-btn" data-tab="tab-facility" data-i18n="tab3">Central Processing & Lifting</button>
+      </div>
+
+      <!-- Tab Content 1: Blok Pasir -->
+      <div id="tab-blok-pasir" class="ops-tab-content active">
+        <div class="ops-detail-grid">
+          <div class="ops-info">
+            <h4>Blok Pasir (PSC Concession)</h4>
+            <p>
+              Konsesi Blok Pasir terletak di Kabupaten Paser, Kalimantan Timur. Di bawah kontrak PSC yang diawasi SKK Migas, PPRL memegang hak eksplorasi dan eksploitasi di salah satu cekungan hidrokarbon paling prospektif di Indonesia bagian timur.
+            </p>
+            <div class="ops-specs-list">
+              <div class="ops-spec-item">
+                <span class="title">Lokasi Administratif</span>
+                <span class="value">Kab. Paser, Kalimantan Timur</span>
+              </div>
+              <div class="ops-spec-item">
+                <span class="title">Status Kontrak</span>
+                <span class="value">PSC Aktif (KKKS SKK Migas)</span>
+              </div>
+              <div class="ops-spec-item">
+                <span class="title">Tipe Hidrokarbon</span>
+                <span class="value">Light-to-Medium Sweet Crude</span>
+              </div>
+              <div class="ops-spec-item">
+                <span class="title">Fokus Saat Ini</span>
+                <span class="value">Optimasi Lifting & Eksplorasi</span>
+              </div>
+            </div>
+          </div>
+          <div class="ops-map-visual">
+            <div class="map-card-header">
+              <span style="font-weight:700; font-size:0.9rem; color:#ffffff;">Koordinat Operasional</span>
+              <span class="map-status-pill">● ACTIVE PRODUCING</span>
+            </div>
+            <div class="map-canvas-mock">
+              <div class="map-pin-pulse">
+                <div class="pin-circle"></div>
+                <div class="pin-label">BLOK PASIR (KALTIM)</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Tab Content 2: Kinanti -->
+      <div id="tab-kinanti" class="ops-tab-content">
+        <div class="ops-detail-grid">
+          <div class="ops-info">
+            <h4>Lapangan Minyak Kinanti</h4>
+            <p>
+              Penemuan penting dimulai melalui sumur eksplorasi Kinanti-1 yang mengonfirmasi keberadaan cadangan minyak bumi komersial, kemudian dilanjutkan dengan pengeboran sumur pengembangan lanjutan guna meningkatkan laju alir produksi.
+            </p>
+            <div class="ops-specs-list">
+              <div class="ops-spec-item">
+                <span class="title">Sumur Utama</span>
+                <span class="value">Kinanti-1, Kinanti-3, Kinanti-5</span>
+              </div>
+              <div class="ops-spec-item">
+                <span class="title">Teknologi Sumur</span>
+                <span class="value">Directional & High-Angle Drilling</span>
+              </div>
+              <div class="ops-spec-item">
+                <span class="title">Target Kedalaman</span>
+                <span class="value">4,500 - 6,800 ft MD</span>
+              </div>
+              <div class="ops-spec-item">
+                <span class="title">Karakteristik Reservoir</span>
+                <span class="value">Sandstone Reservoir Basin</span>
+              </div>
+            </div>
+          </div>
+          <div class="ops-map-visual">
+            <div class="map-card-header">
+              <span style="font-weight:700; font-size:0.9rem; color:#ffffff;">Wellhead Cluster Kinanti</span>
+              <span class="map-status-pill">● ONLINE EXTENSION</span>
+            </div>
+            <div class="map-canvas-mock">
+              <div class="map-pin-pulse">
+                <div class="pin-circle" style="background:#10b981;"></div>
+                <div class="pin-label">KINANTI DRILLING SITE</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Tab Content 3: Facility -->
+      <div id="tab-facility" class="ops-tab-content">
+        <div class="ops-detail-grid">
+          <div class="ops-info">
+            <h4>Central Processing & Logistics</h4>
+            <p>
+              Minyak mentah yang diproduksikan dialirkan melalui pipa transfer tertutup menuju fasilitas pemisahan air dan gas (Central Gathering Station), lalu dikapalkan melalui titik serah resmi yang terintegrasi dengan pengawasan volume SKK Migas.
+            </p>
+            <div class="ops-specs-list">
+              <div class="ops-spec-item">
+                <span class="title">Fasilitas Separasi</span>
+                <span class="value">3-Phase Separation System</span>
+              </div>
+              <div class="ops-spec-item">
+                <span class="title">Manajemen Emisi</span>
+                <span class="value">Flare Gas Recovery Unit</span>
+              </div>
+              <div class="ops-spec-item">
+                <span class="title">Kapasitas Tangki</span>
+                <span class="value">Custom Storage Capacity</span>
+              </div>
+              <div class="ops-spec-item">
+                <span class="title">Sistem Penyerahan</span>
+                <span class="value">Custody Transfer Flow Meter</span>
+              </div>
+            </div>
+          </div>
+          <div class="ops-map-visual">
+            <div class="map-card-header">
+              <span style="font-weight:700; font-size:0.9rem; color:#ffffff;">Terminal Lifting & Custody</span>
+              <span class="map-status-pill">● SECURE TERMINAL</span>
+            </div>
+            <div class="map-canvas-mock">
+              <div class="map-pin-pulse">
+                <div class="pin-circle" style="background:#f59e0b;"></div>
+                <div class="pin-label">PASIR CPF & BARGE LIFTING</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- HSE & Sustainability (Inspired by Amman & GEMS) -->
+  <section id="hse" class="section-padding">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-tag" data-i18n="hseTag">Tanggung Jawab Korporasi</span>
+        <h2 class="section-title" data-i18n="hseTitle">Keselamatan Kerja & Keberlanjutan Lingkungan</h2>
+        <p class="section-subtitle" data-i18n="hseSubtitle">Prinsip Environmental, Social, and Governance (ESG) terintegrasi dalam setiap langkah operasi.</p>
+      </div>
+
+      <div class="sustainability-grid">
+        <div id="hse-policy" class="hse-card card-red">
+          <div class="hse-icon icon-red">🛡️</div>
+          <h4 data-i18n="hse1Title">Zero Lost Time Injury (LTI)</h4>
+          <p data-i18n="hse1Desc">Budaya keselamatan kerja proaktif dengan pengawasan harian, audit teratur, dan pelatihan keselamatan terpadu bagi ribuan tenaga kerja.</p>
+        </div>
+
+        <div id="hse-env" class="hse-card card-forest">
+          <div class="hse-icon icon-forest">🌱</div>
+          <h4 data-i18n="hse2Title">Pengelolaan Lingkungan & Emisi</h4>
+          <p data-i18n="hse2Desc">Pemantauan berkala kualitas air, udara, dan inisiatif pengurangan jejak karbon serta efisiensi energi di area fasilitas produksi.</p>
+        </div>
+
+        <div id="hse-community" class="hse-card card-lime">
+          <div class="hse-icon icon-lime">🤝</div>
+          <h4 data-i18n="hse3Title">Pemberdayaan Warga Paser</h4>
+          <p data-i18n="hse3Desc">Investasi sosial berkelanjutan di bidang pendidikan vokasi, kesehatan masyarakat, dan pembinaan UMKM di sekitar Kabupaten Paser.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Governance & Compliance Section -->
+  <section id="governance" class="section-padding governance-section">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-tag" data-i18n="govTag">Tata Kelola Korporasi</span>
+        <h2 class="section-title" data-i18n="govTitle">Integritas & Kepatuhan Berstandar Internasional</h2>
+        <p class="section-subtitle" data-i18n="govSubtitle">Menjalankan operasi hulu migas berlandaskan prinsip Good Corporate Governance (GCG) dan pengawasan SKK Migas.</p>
+      </div>
+
+      <div class="governance-grid">
+        <div class="gov-card">
+          <div>
+            <div class="gov-badge-icon">⚖️</div>
+            <h4 data-i18n="gov1Title">Transparansi & Akuntabilitas</h4>
+            <p data-i18n="gov1Desc">Pelaporan berkala kepatuhan operasional, finansial, dan audit hulu migas kepada SKK Migas dan Kementerian ESDM.</p>
+          </div>
+          <span style="font-weight:700; font-size:0.85rem; color:var(--pprl-green-forest);">● Audit Kepatuhan Tahunan</span>
+        </div>
+
+        <div class="gov-card">
+          <div>
+            <div class="gov-badge-icon">📜</div>
+            <h4 data-i18n="gov2Title">Kemitraan KKKS & Regulasi</h4>
+            <p data-i18n="gov2Desc">Mematuhi seluruh regulasi ketenagakerjaan, perizinan AMDAL lingkungan, dan tata kelola pengadaan barang/jasa migas (PTK-007).</p>
+          </div>
+          <span style="font-weight:700; font-size:0.85rem; color:var(--pprl-green-forest);">● SKK Migas PTK-007 Verified</span>
+        </div>
+
+        <div class="gov-card" style="border-top:4px solid var(--pprl-red);">
+          <div>
+            <div class="gov-badge-icon" style="background:var(--pprl-red-light); color:var(--pprl-red);">🔔</div>
+            <h4 data-i18n="gov3Title">Whistleblowing System (WBS)</h4>
+            <p data-i18n="gov3Desc">Kanal independen dan rahasia bagi seluruh pemangku kepentingan untuk melaporkan indikasi kecurangan atau pelanggaran etika.</p>
+          </div>
+          <button class="gov-btn" data-open-modal="modal-wbs">
+            <span data-i18n="govBtnWBS">Buka Portal Whistleblowing →</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Latest News Section -->
+  <section id="news" class="section-padding" style="background-color: var(--slate-100);">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-tag" data-i18n="newsTag">Kabar Terkini</span>
+        <h2 class="section-title" data-i18n="newsTitle">Berita & Pengumuman Resmi</h2>
+        <p class="section-subtitle" data-i18n="newsSubtitle">Perkembangan operasional, rilis pers korporasi, dan kegiatan sosial terbaru.</p>
+      </div>
+
+      <div class="news-grid">
+        <article class="news-card">
+          <div class="news-img">
+            <img src="assets/hero_facility.jpg" onerror="this.onerror=null; this.src='assets/hero_facility.jpg';" alt="Lifting Semester I">
+            <span class="news-badge badge-red" data-i18n="news1Badge">Operasional</span>
+          </div>
+          <div class="news-body">
+            <div class="news-date">14 Oktober 2026</div>
+            <h3 class="news-title" data-i18n="news1Title">PPRL Sukses Capai Target Lifting Semester I dengan Standar Zero LTI</h3>
+            <p class="news-excerpt" data-i18n="news1Desc">Keberhasilan pengapalan minyak mentah hasil produksi Lapangan Kinanti mencatatkan efisiensi optimal.</p>
+            <a href="#contact" class="read-more-link" data-i18n="readMore">Baca Selengkapnya →</a>
+          </div>
+        </article>
+
+        <article class="news-card">
+          <div class="news-img">
+            <img src="assets/sustainability.jpg" onerror="this.onerror=null; this.src='assets/sustainability.jpg';" alt="Audit K3LL">
+            <span class="news-badge badge-green" data-i18n="news2Badge">K3LL & Lingkungan</span>
+          </div>
+          <div class="news-body">
+            <div class="news-date">02 Oktober 2026</div>
+            <h3 class="news-title" data-i18n="news2Title">Penerapan Audit Sistem Manajemen K3LL Bersama Perwakilan SKK Migas Kalsul</h3>
+            <p class="news-excerpt" data-i18n="news2Desc">Evaluasi berkala menjamin seluruh fasilitas produksi mematuhi standar keselamatan tertinggi.</p>
+            <a href="#contact" class="read-more-link" data-i18n="readMore">Baca Selengkapnya →</a>
+          </div>
+        </article>
+
+        <article class="news-card">
+          <div class="news-img">
+            <img src="assets/sustainability.jpg" onerror="this.onerror=null; this.src='assets/sustainability.jpg';" alt="Pemberdayaan Paser">
+            <span class="news-badge badge-green" data-i18n="news3Badge">CSR Paser</span>
+          </div>
+          <div class="news-body">
+            <div class="news-date">18 September 2026</div>
+            <h3 class="news-title" data-i18n="news3Title">Program Pemberdayaan Komunitas Lokal di Pasir Belengkong, Kaltim</h3>
+            <p class="news-excerpt" data-i18n="news3Desc">Penyerahan beasiswa pendidikan dan pelatihan keterampilan kerja bagi pemuda daerah Kabupaten Paser.</p>
+            <a href="#contact" class="read-more-link" data-i18n="readMore">Baca Selengkapnya →</a>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- Corporate Footer -->
+  <footer id="contact" class="site-footer">
+    <div class="container">
+      <div class="footer-top">
+        <div class="footer-brand">
+          <div class="footer-logo-box">
+            <img src="assets/logo_clean_transparent.png" alt="PPRL Logo" class="header-logo-image">
+            <div style="font-family:var(--font-heading); font-weight:800; font-size:1.3rem; color:#0f172a; letter-spacing:-0.02em;">PPRL<span style="color:var(--pprl-red);">.</span></div>
+          </div>
+          <p data-i18n="footerDesc">
+            Kontraktor Kontrak Kerja Sama (KKKS) yang beroperasi di bawah pengawasan dan pengendalian SKK Migas untuk pengelolaan Blok Pasir, Kalimantan Timur.
+          </p>
+        </div>
+
+        <div class="footer-col">
+          <h5 data-i18n="footerCol1">Navigasi</h5>
+          <ul class="footer-links">
+            <li><a href="#about" data-i18n="navAbout">Tentang Kami</a></li>
+            <li><a href="#operations" data-i18n="navOperations">Operasi & Aset</a></li>
+            <li><a href="#hse" data-i18n="navHSE">K3LL & Keberlanjutan</a></li>
+            <li><a href="#news" data-i18n="navNews">Berita & Media</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h5 data-i18n="footerCol2">Tata Kelola</h5>
+          <ul class="footer-links">
+            <li><a href="#about">Pedoman Etika Perusahaan</a></li>
+            <li><a href="#about">Kemitraan SKK Migas</a></li>
+            <li><a href="#about">Whistleblowing System</a></li>
+            <li><a href="#about">Kebijakan Anti Korupsi</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h5 data-i18n="footerCol3">Kantor & Kontak</h5>
+          <div class="contact-card-footer">
+            <p><strong style="color:var(--gold-400);">Jakarta Head Office:</strong><br>Menara Prima Lt. 18, Jl. Dr. Ide Anak Agung Gde Agung, Mega Kuningan, Jakarta Selatan.</p>
+            <p style="margin-top:0.75rem;"><strong style="color:var(--gold-400);">Paser Field Operations:</strong><br>Jl. Jenderal Sudirman, Tanah Grogot, Kabupaten Paser, Kalimantan Timur.</p>
+            <p style="margin-top:0.75rem; border-top:1px solid rgba(255,255,255,0.1); padding-top:0.5rem;">
+              <strong>Email:</strong> info@pasirpetroleum.com<br>
+              <strong>Karir / HR:</strong> hr@pasirpetroleum.com
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <div data-i18n="footerCopy">
+          © 2026 Pasir Petroleum Resources Limited (PPRL). Seluruh hak cipta dilindungi undang-undang.
+        </div>
+        <div>
+          Kemitraan Resmi KKKS - SKK Migas Republik Indonesia
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Whistleblowing Modal Dialog -->
+  <div id="modal-wbs" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="modalWbsTitle">
+    <div class="modal-window">
+      <button class="modal-close-btn" aria-label="Tutup Modal">&times;</button>
+      <div style="display:inline-block; background:var(--pprl-red-light); color:var(--pprl-red); font-size:0.75rem; font-weight:700; padding:0.25rem 0.75rem; border-radius:9999px; margin-bottom:1rem; text-transform:uppercase;">
+        Kanal Independen & Rahasia
+      </div>
+      <h3 id="modalWbsTitle" class="modal-title">Whistleblowing System (WBS) PPRL</h3>
+      <p class="modal-desc">
+        PPRL menjamin kerahasiaan identitas dan perlindungan penuh bagi setiap pelapor yang menyampaikan indikasi kecurangan (*fraud*), pelanggaran etika, maupun ketidakpatuhan keselamatan kerja.
+      </p>
+
+      <div class="modal-contact-row">
+        <span style="font-size:1.5rem;">📞</span>
+        <div>
+          <strong>Hotline Bebas Pulsa (24 Jam)</strong>
+          <span>0800-1-PPRL-ETHICS (0800-1-7775-3844)</span>
+        </div>
+      </div>
+
+      <div class="modal-contact-row">
+        <span style="font-size:1.5rem;">✉️</span>
+        <div>
+          <strong>Email Pengaduan Rahasia</strong>
+          <span>ethics@pasirpetroleum.com</span>
+        </div>
+      </div>
+
+      <p style="font-size:0.8rem; color:#64748b; margin-top:1.25rem; line-height:1.5;">
+        *Seluruh laporan dikelola oleh Komite Audit & Kepatuhan independen di bawah pengawasan regulasi KKKS SKK Migas.
+      </p>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
