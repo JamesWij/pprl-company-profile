@@ -493,6 +493,7 @@
 
       <div class="contact-card-wrapper" style="max-width:750px; margin:0 auto; background:var(--slate-50); border:1px solid var(--slate-200); border-radius:12px; padding:2rem 2.5rem; box-shadow:var(--shadow-md);">
         <form th:action="@{/contact}" th:object="${contactForm}" method="post">
+          <input type="hidden" th:if="${_csrf != null}" th:name="${_csrf.parameterName}" th:value="${_csrf.token}" />
           <div class="contact-form-grid">
             <div>
               <label style="display:block; font-size:0.85rem; font-weight:600; color:#334155; margin-bottom:0.35rem;" th:text="#{contact.form.name}">Nama Lengkap</label>

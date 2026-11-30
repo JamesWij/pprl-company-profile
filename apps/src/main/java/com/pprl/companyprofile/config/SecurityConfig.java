@@ -51,7 +51,7 @@ public class SecurityConfig {
                 // Public Assets and Web Pages
                 .requestMatchers(
                     "/", "/index", "/about", "/operations", "/hse", "/governance",
-                    "/news/**", "/contact/**", "/error",
+                    "/news/**", "/contact", "/contact/**", "/error",
                     "/css/**", "/js/**", "/assets/**", "/images/**", "/uploads/**", "/favicon.ico"
                 ).permitAll()
                 // H2 console for local dev inspection
@@ -77,8 +77,12 @@ public class SecurityConfig {
                 .permitAll()
             )
             .csrf(csrf -> csrf
-                // Disable CSRF exclusively for H2 console
-                .ignoringRequestMatchers(new AntPathRequestMatcher("/h2-console/**"))
+                // Disable CSRF for public contact form & H2 console
+                .ignoringRequestMatchers(
+                    new AntPathRequestMatcher("/h2-console/**"),
+                    new AntPathRequestMatcher("/contact"),
+                    new AntPathRequestMatcher("/contact/**")
+                )
                 .csrfTokenRepository(CookieCsrfTokenRepository.withHttpOnlyFalse())
                 .csrfTokenRequestHandler(new CsrfTokenRequestAttributeHandler())
             )
