@@ -5,6 +5,7 @@ target/
 
 # Package Files
 *.jar
+!app.jar
 *.war
 *.ear
 *.zip

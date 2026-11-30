@@ -1,15 +1,4 @@
-# Stage 1: Build JAR with Maven & Eclipse Temurin 21
-FROM maven:3.9.8-eclipse-temurin-21-alpine AS builder
-WORKDIR /workspace
-
-# Copy POM and sources together
-COPY apps/pom.xml ./pom.xml
-COPY apps/src ./src
-
-# Build production executable JAR (fast, no bloated offline plugin downloads)
-RUN mvn -B clean package -DskipTests
-
-# Stage 2: Minimal Production JRE Runtime
+# Production JRE Runtime using pre-built optimized JAR
 FROM eclipse-temurin:21-jre-alpine
 WORKDIR /app
 
@@ -20,8 +9,8 @@ RUN adduser -u 1000 -D pprl && \
 
 USER 1000
 
-# Copy built JAR from builder stage
-COPY --from=builder /workspace/target/company-profile-*.jar app.jar
+# Copy pre-built production JAR
+COPY app.jar app.jar
 
 ENV PORT=8080
 ENV PPRL_UPLOAD_DIR=/app/uploads
