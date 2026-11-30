@@ -28,9 +28,9 @@ USER 1000
 # Copy built JAR from builder stage
 COPY --from=builder /workspace/target/company-profile-*.jar app.jar
 
-ENV PORT=7860
+ENV PORT=8080
 ENV PPRL_UPLOAD_DIR=/app/uploads
 
-EXPOSE 7860
+EXPOSE 8080
 
-ENTRYPOINT ["java", "-Djava.security.egd=file:/dev/./urandom", "-jar", "app.jar"]
+ENTRYPOINT ["java", "-XX:+UseContainerSupport", "-XX:MaxRAMPercentage=75.0", "-Djava.security.egd=file:/dev/./urandom", "-jar", "app.jar"]
