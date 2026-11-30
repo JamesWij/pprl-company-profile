@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Siapa Kami | PPRL Admin CMS</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Outfit:wght@600;700;800&display=swap"
+    rel="stylesheet">
+
+  <link rel="stylesheet" th:href="@{/css/admin.css}" href="/css/admin.css">
+  <link rel="icon" type="image/png" th:href="@{/assets/logo_cropped.png}">
+</head>
+
+<body>
+
+  <!-- Sidebar -->
+  <aside th:replace="~{fragments/admin-sidebar :: sidebar('about')}"></aside>
+
+  <!-- Main Content Area -->
+  <main class="admin-main">
+
+    <!-- Top Bar -->
+    <header class="admin-topbar">
+      <div class="topbar-title-group">
+        <button type="button" class="admin-mobile-toggle" onclick="openAdminSidebar()" aria-label="Buka Menu Navigasi">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><line x1="3" y1="6" x2="21" y2="6"></line><line x1="3" y1="12" x2="21" y2="12"></line><line x1="3" y1="18" x2="21" y2="18"></line></svg>
+        </button>
+        <div class="topbar-title-wrapper">
+          <h1 class="page-title">Siapa Kami (Tentang Perusahaan)</h1>
+          <p class="page-subtitle">Kustomisasi narasi profil perusahaan, pilar keunggulan, dan foto banner beranda</p>
+        </div>
+      </div>
+
+      <div class="topbar-actions">
+        <a th:href="@{/#about}" target="_blank" class="btn-secondary">
+          <span>Lihat di Beranda ↗</span>
+        </a>
+      </div>
+    </header>
+
+    <div class="admin-content">
+
+      <!-- Flash Feedback Messages -->
+      <div th:if="${successMessage}" class="alert-box alert-success"
+        style="padding:0.85rem 1.25rem; border-radius:10px; background:#dcfce7; border:1px solid #86efac; color:#15803d; margin-bottom:1.5rem; font-weight:600; display:flex; align-items:center; gap:0.5rem;">
+        ✓ <span th:text="${successMessage}"></span>
+      </div>
+      <div th:if="${errorMessage}" class="alert-box alert-error"
+        style="padding:0.85rem 1.25rem; border-radius:10px; background:#fee2e2; border:1px solid #fca5a5; color:#b91c1c; margin-bottom:1.5rem; font-weight:600; display:flex; align-items:center; gap:0.5rem;">
+        ⚠ <span th:text="${errorMessage}"></span>
+      </div>
+
+      <form th:action="@{/admin/about}" th:object="${about}" method="post" enctype="multipart/form-data" class="form-grid-layout" style="display:grid; grid-template-columns: 2fr 1fr; gap:1.75rem;">
+        <input type="hidden" th:if="${_csrf != null}" th:name="${_csrf.parameterName}" th:value="${_csrf.token}" />
+        <input type="hidden" th:field="*{id}" />
+
+        <!-- Kolom Kiri: Konten Teks Bilingual -->
+        <div style="display:flex; flex-direction:column; gap:1.5rem;">
+
+          <!-- Card Bahasa Indonesia -->
+          <div class="card" style="padding:1.75rem; background:#fff; border-radius:12px; border:1px solid var(--slate-200); box-shadow:var(--shadow-sm);">
+            <div style="display:flex; align-items:center; gap:0.5rem; margin-bottom:1.25rem; border-bottom:1px solid var(--slate-100); padding-bottom:0.75rem;">
+              <span style="font-size:1.25rem;">🇮🇩</span>
+              <h3 style="font-size:1.1rem; font-weight:700; color:#0f172a; margin:0;">Versi Bahasa Indonesia</h3>
+            </div>
+
+            <div class="form-group" style="margin-bottom:1rem;">
+              <label style="display:block; font-weight:600; font-size:0.85rem; color:#334155; margin-bottom:0.35rem;">Label Tag Section</label>
+              <input type="text" th:field="*{tagId}" required class="form-control" style="width:100%; padding:0.65rem 0.85rem; border:1px solid #cbd5e1; border-radius:6px;" placeholder="Siapa Kami">
+            </div>
+
+            <div class="form-group" style="margin-bottom:1rem;">
+              <label style="display:block; font-weight:600; font-size:0.85rem; color:#334155; margin-bottom:0.35rem;">Judul Utama (Headline)</label>
+              <input type="text" th:field="*{titleId}" required class="form-control" style="width:100%; padding:0.65rem 0.85rem; border:1px solid #cbd5e1; border-radius:6px;" placeholder="Pilar Eksplorasi & Produksi Migas Nasional">
+            </div>
+
+            <div class="form-group" style="margin-bottom:1rem;">
+              <label style="display:block; font-weight:600; font-size:0.85rem; color:#334155; margin-bottom:0.35rem;">Paragraf 1 (Profil Kemitraan KKKS)</label>
+              <textarea th:field="*{p1Id}" rows="3" required class="form-control" style="width:100%; padding:0.65rem 0.85rem; border:1px solid #cbd5e1; border-radius:6px; font-family:inherit;" placeholder="Tuliskan narasi paragraf pertama..."></textarea>
+            </div>
+
+            <div class="form-group" style="margin-bottom:1.25rem;">
+              <label style="display:block; font-weight:600; font-size:0.85rem; color:#334155; margin-bottom:0.35rem;">Paragraf 2 (Komitmen Investasi & Eksplorasi)</label>
+              <textarea th:field="*{p2Id}" rows="3" required class="form-control" style="width:100%; padding:0.65rem 0.85rem; border:1px solid #cbd5e1; border-radius:6px; font-family:inherit;" placeholder="Tuliskan narasi paragraf kedua..."></textarea>
+            </div>
+
+            <!-- Poin Keunggulan -->
+            <div style="background:#f8fafc; padding:1.25rem; border-radius:8px; border:1px solid #e2e8f0; margin-bottom:1.25rem;">
+              <h4 style="font-size:0.95rem; font-weight:700; color:#1e293b; margin-top:0; margin-bottom:1rem;">Poin Keunggulan 1</h4>
+              <div class="form-group" style="margin-bottom:0.75rem;">
+                <label style="display:block; font-size:0.8rem; font-weight:600; color:#475569; margin-bottom:0.25rem;">Judul Poin 1</label>
+                <input type="text" th:field="*{feat1TitleId}" class="form-control" style="width:100%; padding:0.5rem 0.75rem; border:1px solid #cbd5e1; border-radius:6px;">
+              </div>
+              <div class="form-group" style="margin-bottom:0;">
+                <label style="display:block; font-size:0.8rem; font-weight:600; color:#475569; margin-bottom:0.25rem;">Deskripsi Poin 1</label>
+                <input type="text" th:field="*{feat1DescId}" class="form-control" style="width:100%; padding:0.5rem 0.75rem; border:1px solid #cbd5e1; border-radius:6px;">
+              </div>
+            </div>
+
+            <div style="background:#f8fafc; padding:1.25rem; border-radius:8px; border:1px solid #e2e8f0;">
+              <h4 style="font-size:0.95rem; font-weight:700; color:#1e293b; margin-top:0; margin-bottom:1rem;">Poin Keunggulan 2</h4>
+              <div class="form-group" style="margin-bottom:0.75rem;">
+                <label style="display:block; font-size:0.8rem; font-weight:600; color:#475569; margin-bottom:0.25rem;">Judul Poin 2</label>
+                <input type="text" th:field="*{feat2TitleId}" class="form-control" style="width:100%; padding:0.5rem 0.75rem; border:1px solid #cbd5e1; border-radius:6px;">
+              </div>
+              <div class="form-group" style="margin-bottom:0;">
+                <label style="display:block; font-size:0.8rem; font-weight:600; color:#475569; margin-bottom:0.25rem;">Deskripsi Poin 2</label>
+                <input type="text" th:field="*{feat2DescId}" class="form-control" style="width:100%; padding:0.5rem 0.75rem; border:1px solid #cbd5e1; border-radius:6px;">
+              </div>
+            </div>
+          </div>
+
+          <!-- Card Bahasa Inggris -->
+          <div class="card" style="padding:1.75rem; background:#fff; border-radius:12px; border:1px solid var(--slate-200); box-shadow:var(--shadow-sm);">
+            <div style="display:flex; align-items:center; gap:0.5rem; margin-bottom:1.25rem; border-bottom:1px solid var(--slate-100); padding-bottom:0.75rem;">
+              <span style="font-size:1.25rem;">🇬🇧</span>
+              <h3 style="font-size:1.1rem; font-weight:700; color:#0f172a; margin:0;">Versi Bahasa Inggris (English)</h3>
+            </div>
+
+            <div class="form-group" style="margin-bottom:1rem;">
+              <label style="display:block; font-weight:600; font-size:0.85rem; color:#334155; margin-bottom:0.35rem;">Section Tag (EN)</label>
+              <input type="text" th:field="*{tagEn}" class="form-control" style="width:100%; padding:0.65rem 0.85rem; border:1px solid #cbd5e1; border-radius:6px;" placeholder="About Us">
+            </div>
+
+            <div class="form-group" style="margin-bottom:1rem;">
+              <label style="display:block; font-weight:600; font-size:0.85rem; color:#334155; margin-bottom:0.35rem;">Main Title / Headline (EN)</label>
+              <input type="text" th:field="*{titleEn}" class="form-control" style="width:100%; padding:0.65rem 0.85rem; border:1px solid #cbd5e1; border-radius:6px;">
+            </div>
+
+            <div class="form-group" style="margin-bottom:1rem;">
+              <label style="display:block; font-weight:600; font-size:0.85rem; color:#334155; margin-bottom:0.35rem;">Paragraph 1 (EN)</label>
+              <textarea th:field="*{p1En}" rows="3" class="form-control" style="width:100%; padding:0.65rem 0.85rem; border:1px solid #cbd5e1; border-radius:6px; font-family:inherit;"></textarea>
+            </div>
+
+            <div class="form-group" style="margin-bottom:1.25rem;">
+              <label style="display:block; font-weight:600; font-size:0.85rem; color:#334155; margin-bottom:0.35rem;">Paragraph 2 (EN)</label>
+              <textarea th:field="*{p2En}" rows="3" class="form-control" style="width:100%; padding:0.65rem 0.85rem; border:1px solid #cbd5e1; border-radius:6px; font-family:inherit;"></textarea>
+            </div>
+
+            <div style="background:#f8fafc; padding:1.25rem; border-radius:8px; border:1px solid #e2e8f0; margin-bottom:1.25rem;">
+              <h4 style="font-size:0.95rem; font-weight:700; color:#1e293b; margin-top:0; margin-bottom:1rem;">Feature Item 1 (EN)</h4>
+              <div class="form-group" style="margin-bottom:0.75rem;">
+                <label style="display:block; font-size:0.8rem; font-weight:600; color:#475569; margin-bottom:0.25rem;">Title 1 (EN)</label>
+                <input type="text" th:field="*{feat1TitleEn}" class="form-control" style="width:100%; padding:0.5rem 0.75rem; border:1px solid #cbd5e1; border-radius:6px;">
+              </div>
+              <div class="form-group" style="margin-bottom:0;">
+                <label style="display:block; font-size:0.8rem; font-weight:600; color:#475569; margin-bottom:0.25rem;">Description 1 (EN)</label>
+                <input type="text" th:field="*{feat1DescEn}" class="form-control" style="width:100%; padding:0.5rem 0.75rem; border:1px solid #cbd5e1; border-radius:6px;">
+              </div>
+            </div>
+
+            <div style="background:#f8fafc; padding:1.25rem; border-radius:8px; border:1px solid #e2e8f0;">
+              <h4 style="font-size:0.95rem; font-weight:700; color:#1e293b; margin-top:0; margin-bottom:1rem;">Feature Item 2 (EN)</h4>
+              <div class="form-group" style="margin-bottom:0.75rem;">
+                <label style="display:block; font-size:0.8rem; font-weight:600; color:#475569; margin-bottom:0.25rem;">Title 2 (EN)</label>
+                <input type="text" th:field="*{feat2TitleEn}" class="form-control" style="width:100%; padding:0.5rem 0.75rem; border:1px solid #cbd5e1; border-radius:6px;">
+              </div>
+              <div class="form-group" style="margin-bottom:0;">
+                <label style="display:block; font-size:0.8rem; font-weight:600; color:#475569; margin-bottom:0.25rem;">Description 2 (EN)</label>
+                <input type="text" th:field="*{feat2DescEn}" class="form-control" style="width:100%; padding:0.5rem 0.75rem; border:1px solid #cbd5e1; border-radius:6px;">
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Kolom Kanan: Foto Banner & Info Badge -->
+        <div style="display:flex; flex-direction:column; gap:1.5rem;">
+
+          <!-- Kartu Foto Banner -->
+          <div class="card" style="padding:1.5rem; background:#fff; border-radius:12px; border:1px solid var(--slate-200); box-shadow:var(--shadow-sm);">
+            <h3 style="font-size:1.05rem; font-weight:700; color:#0f172a; margin-top:0; margin-bottom:1rem;">Foto Banner Samping</h3>
+
+            <div style="margin-bottom:1rem; border-radius:8px; overflow:hidden; border:1px solid #e2e8f0; aspect-ratio:16/10; background:#f1f5f9;">
+              <img th:if="*{bannerImageUrl != null and !bannerImageUrl.isBlank()}" th:src="*{bannerImageUrl}" style="width:100%; height:100%; object-fit:cover;" alt="Banner Preview">
+              <img th:unless="*{bannerImageUrl != null and !bannerImageUrl.isBlank()}" th:src="@{/assets/hero_facility.jpg}" style="width:100%; height:100%; object-fit:cover;" alt="Default Banner">
+            </div>
+
+            <div class="form-group" style="margin-bottom:1rem;">
+              <label style="display:block; font-weight:600; font-size:0.85rem; color:#334155; margin-bottom:0.35rem;">Unggah Foto Baru</label>
+              <input type="file" name="bannerFile" accept="image/*" class="form-control" style="width:100%; font-size:0.85rem;">
+              <small style="color:#64748b; font-size:0.75rem;">Format: JPG, PNG, WEBP (Maks 5MB)</small>
+            </div>
+
+            <div class="form-group" style="margin-bottom:0;">
+              <label style="display:block; font-weight:600; font-size:0.85rem; color:#334155; margin-bottom:0.35rem;">Atau URL Gambar</label>
+              <input type="text" th:field="*{bannerImageUrl}" class="form-control" style="width:100%; padding:0.5rem 0.75rem; border:1px solid #cbd5e1; border-radius:6px; font-size:0.85rem;">
+            </div>
+          </div>
+
+          <!-- Kartu Badge Overlay Pada Foto -->
+          <div class="card" style="padding:1.5rem; background:#fff; border-radius:12px; border:1px solid var(--slate-200); box-shadow:var(--shadow-sm);">
+            <h3 style="font-size:1.05rem; font-weight:700; color:#0f172a; margin-top:0; margin-bottom:1rem;">Badge Teks Pada Foto</h3>
+
+            <div class="form-group" style="margin-bottom:0.75rem;">
+              <label style="display:block; font-weight:600; font-size:0.85rem; color:#334155; margin-bottom:0.35rem;">Judul Badge (ID)</label>
+              <input type="text" th:field="*{badgeTitleId}" class="form-control" style="width:100%; padding:0.5rem 0.75rem; border:1px solid #cbd5e1; border-radius:6px;">
+            </div>
+
+            <div class="form-group" style="margin-bottom:0.75rem;">
+              <label style="display:block; font-weight:600; font-size:0.85rem; color:#334155; margin-bottom:0.35rem;">Deskripsi Badge (ID)</label>
+              <textarea th:field="*{badgeDescId}" rows="2" class="form-control" style="width:100%; padding:0.5rem 0.75rem; border:1px solid #cbd5e1; border-radius:6px; font-family:inherit; font-size:0.85rem;"></textarea>
+            </div>
+
+            <div class="form-group" style="margin-bottom:0.75rem;">
+              <label style="display:block; font-weight:600; font-size:0.85rem; color:#334155; margin-bottom:0.35rem;">Badge Title (EN)</label>
+              <input type="text" th:field="*{badgeTitleEn}" class="form-control" style="width:100%; padding:0.5rem 0.75rem; border:1px solid #cbd5e1; border-radius:6px;">
+            </div>
+
+            <div class="form-group" style="margin-bottom:0;">
+              <label style="display:block; font-weight:600; font-size:0.85rem; color:#334155; margin-bottom:0.35rem;">Badge Desc (EN)</label>
+              <textarea th:field="*{badgeDescEn}" rows="2" class="form-control" style="width:100%; padding:0.5rem 0.75rem; border:1px solid #cbd5e1; border-radius:6px; font-family:inherit; font-size:0.85rem;"></textarea>
+            </div>
+          </div>
+
+          <!-- Tombol Simpan Sticky -->
+          <div class="card" style="padding:1.5rem; background:#fff; border-radius:12px; border:1px solid var(--slate-200); box-shadow:var(--shadow-sm); position:sticky; top:1.5rem;">
+            <button type="submit" class="btn-primary" style="width:100%; justify-content:center; padding:0.85rem 1.25rem; font-size:1rem; font-weight:700;">
+              <span>💾 Simpan Perubahan Siapa Kami</span>
+            </button>
+            <p style="color:#64748b; font-size:0.8rem; text-align:center; margin-top:0.75rem; margin-bottom:0;">
+              Perubahan langsung tampil di landing page publik.
+            </p>
+          </div>
+
+        </div>
+      </form>
+
+    </div>
+  </main>
+
+  <script th:src="@{/js/admin.js}" src="/js/admin.js"></script>
+</body>
+
+</html>

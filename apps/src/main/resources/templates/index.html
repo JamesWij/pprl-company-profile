@@ -69,12 +69,12 @@
     <div class="container">
       <div class="about-grid">
         <div class="about-narrative">
-          <span class="section-tag" th:text="#{about.tag}">Siapa Kami</span>
-          <h2 class="section-title" th:text="#{about.title}">Pilar Eksplorasi & Produksi Migas Nasional</h2>
-          <p th:text="#{about.p1}">
+          <span class="section-tag" th:text="${about != null and currentLang == 'en' and about.tagEn != null and !about.tagEn.isBlank() ? about.tagEn : (about != null ? about.tagId : 'Siapa Kami')}">Siapa Kami</span>
+          <h2 class="section-title" th:text="${about != null and currentLang == 'en' and about.titleEn != null and !about.titleEn.isBlank() ? about.titleEn : (about != null ? about.titleId : 'Pilar Eksplorasi & Produksi Migas Nasional')}">Pilar Eksplorasi & Produksi Migas Nasional</h2>
+          <p th:text="${about != null and currentLang == 'en' and about.p1En != null and !about.p1En.isBlank() ? about.p1En : (about != null ? about.p1Id : '')}">
             Pasir Petroleum Resources Limited (PPRL) beroperasi sebagai Kontraktor Kontrak Kerja Sama (KKKS) yang bermitra dengan SKK Migas untuk mengoptimalkan potensi hidrokarbon di wilayah cekungan strategis Kalimantan Timur.
           </p>
-          <p th:text="#{about.p2}">
+          <p th:text="${about != null and currentLang == 'en' and about.p2En != null and !about.p2En.isBlank() ? about.p2En : (about != null ? about.p2Id : '')}">
             Sejak penandatanganan Production Sharing Contract (PSC) dan penemuan cadangan komersial melalui sumur eksplorasi Kinanti, kami terus berinvestasi pada teknologi pengeboran modern dan pemberdayaan masyarakat lokal.
           </p>
 
@@ -82,26 +82,26 @@
             <div class="feature-item">
               <div class="feature-icon">✓</div>
               <div class="feature-text">
-                <h4 th:text="#{about.feat1.title}">Kepatuhan Good Corporate Governance</h4>
-                <p th:text="#{about.feat1.desc}">Transparansi penuh dalam setiap rantai nilai operasional dan komersial.</p>
+                <h4 th:text="${about != null and currentLang == 'en' and about.feat1TitleEn != null and !about.feat1TitleEn.isBlank() ? about.feat1TitleEn : (about != null ? about.feat1TitleId : 'Kepatuhan Good Corporate Governance')}">Kepatuhan Good Corporate Governance</h4>
+                <p th:text="${about != null and currentLang == 'en' and about.feat1DescEn != null and !about.feat1DescEn.isBlank() ? about.feat1DescEn : (about != null ? about.feat1DescId : 'Transparansi penuh dalam setiap rantai nilai operasional dan komersial.')}">Transparansi penuh dalam setiap rantai nilai operasional dan komersial.</p>
               </div>
             </div>
 
             <div class="feature-item">
               <div class="feature-icon">✓</div>
               <div class="feature-text">
-                <h4 th:text="#{about.feat2.title}">Keselamatan Kerja Tanpa Kompromi</h4>
-                <p th:text="#{about.feat2.desc}">Penerapan prinsip Zero Harm untuk seluruh personil dan mitra kerja.</p>
+                <h4 th:text="${about != null and currentLang == 'en' and about.feat2TitleEn != null and !about.feat2TitleEn.isBlank() ? about.feat2TitleEn : (about != null ? about.feat2TitleId : 'Keselamatan Kerja Tanpa Kompromi')}">Keselamatan Kerja Tanpa Kompromi</h4>
+                <p th:text="${about != null and currentLang == 'en' and about.feat2DescEn != null and !about.feat2DescEn.isBlank() ? about.feat2DescEn : (about != null ? about.feat2DescId : 'Penerapan prinsip Zero Harm untuk seluruh personil dan mitra kerja.')}">Penerapan prinsip Zero Harm untuk seluruh personil dan mitra kerja.</p>
               </div>
             </div>
           </div>
         </div>
 
         <div class="about-card-banner">
-          <img th:src="@{/assets/hero_facility.jpg}" src="/assets/hero_facility.jpg" alt="Operasional Blok Pasir">
+          <img th:src="${about != null and about.bannerImageUrl != null and !about.bannerImageUrl.isBlank() ? about.bannerImageUrl : '/assets/hero_facility.jpg'}" src="/assets/hero_facility.jpg" alt="Operasional Blok Pasir">
           <div class="about-card-badge">
-            <h5 th:text="#{about.badge.title}">Blok Pasir, Kalimantan Timur</h5>
-            <p th:text="#{about.badge.desc}">Pusat operasi hulu migas terintegrasi mencakup eksplorasi, pemrosesan, dan lifting.</p>
+            <h5 th:text="${about != null and currentLang == 'en' and about.badgeTitleEn != null and !about.badgeTitleEn.isBlank() ? about.badgeTitleEn : (about != null ? about.badgeTitleId : 'Blok Pasir, Kalimantan Timur')}">Blok Pasir, Kalimantan Timur</h5>
+            <p th:text="${about != null and currentLang == 'en' and about.badgeDescEn != null and !about.badgeDescEn.isBlank() ? about.badgeDescEn : (about != null ? about.badgeDescId : 'Pusat operasi hulu migas terintegrasi.')}">Pusat operasi hulu migas terintegrasi mencakup eksplorasi, pemrosesan, dan lifting.</p>
           </div>
         </div>
       </div>
@@ -109,12 +109,31 @@
       <!-- Vision & Mission Sub-section -->
       <div id="vision" class="vision-grid">
         <div class="vision-card">
-          <h4 th:text="#{vision.title}">Visi Kami</h4>
-          <p th:text="#{vision.desc}">Menjadi Kontraktor Kontrak Kerja Sama (KKKS) hulu migas terpercaya berkelas dunia yang berkontribusi nyata pada ketahanan energi nasional dan kemakmuran masyarakat Kalimantan Timur.</p>
+          <h4 th:text="${visionMission != null and currentLang == 'en' and visionMission.visionTitleEn != null and !visionMission.visionTitleEn.isBlank() ? visionMission.visionTitleEn : (visionMission != null ? visionMission.visionTitleId : 'Visi Kami')}">Visi Kami</h4>
+          <p th:text="${visionMission != null and currentLang == 'en' and visionMission.visionDescEn != null and !visionMission.visionDescEn.isBlank() ? visionMission.visionDescEn : (visionMission != null ? visionMission.visionDescId : '')}">Menjadi Kontraktor Kontrak Kerja Sama (KKKS) hulu migas terpercaya berkelas dunia yang berkontribusi nyata pada ketahanan energi nasional dan kemakmuran masyarakat Kalimantan Timur.</p>
         </div>
         <div class="vision-card red-top">
-          <h4 th:text="#{mission.title}">Misi Kami</h4>
-          <p th:text="#{mission.desc}">Melaksanakan eksplorasi dan eksploitasi migas secara efisien, aman (Zero LTI), mematuhi prinsip GCG serta ramah lingkungan dengan memberdayakan potensi SDM dan vendor lokal.</p>
+          <h4 th:text="${visionMission != null and currentLang == 'en' and visionMission.missionTitleEn != null and !visionMission.missionTitleEn.isBlank() ? visionMission.missionTitleEn : (visionMission != null ? visionMission.missionTitleId : 'Misi Kami')}">Misi Kami</h4>
+          <p th:text="${visionMission != null and currentLang == 'en' and visionMission.missionDescEn != null and !visionMission.missionDescEn.isBlank() ? visionMission.missionDescEn : (visionMission != null ? visionMission.missionDescId : '')}">Melaksanakan eksplorasi dan eksploitasi migas secara efisien, aman (Zero LTI), mematuhi prinsip GCG serta ramah lingkungan dengan memberdayakan potensi SDM dan vendor lokal.</p>
+        </div>
+      </div>
+
+      <!-- Core Values Cards -->
+      <div th:if="${visionMission != null and visionMission.coreValue1TitleId != null and !visionMission.coreValue1TitleId.isBlank()}" style="display:grid; grid-template-columns:repeat(auto-fit, minmax(260px, 1fr)); gap:1.25rem; margin-top:1.5rem;">
+        <div class="vision-card" style="background:#fff; border:1px solid var(--slate-200); border-radius:10px; padding:1.25rem 1.5rem; box-shadow:var(--shadow-sm);">
+          <div style="font-size:1.5rem; margin-bottom:0.5rem;">⚖️</div>
+          <h5 style="font-size:1rem; font-weight:700; color:#0f172a; margin-bottom:0.35rem;" th:text="${currentLang == 'en' and visionMission.coreValue1TitleEn != null and !visionMission.coreValue1TitleEn.isBlank() ? visionMission.coreValue1TitleEn : visionMission.coreValue1TitleId}">Integritas & Kepatuhan</h5>
+          <p style="font-size:0.875rem; color:#475569; line-height:1.5; margin:0;" th:text="${currentLang == 'en' and visionMission.coreValue1DescEn != null and !visionMission.coreValue1DescEn.isBlank() ? visionMission.coreValue1DescEn : visionMission.coreValue1DescId}">Beroperasi secara transparan dan akuntabel.</p>
+        </div>
+        <div class="vision-card" style="background:#fff; border:1px solid var(--slate-200); border-radius:10px; padding:1.25rem 1.5rem; box-shadow:var(--shadow-sm); border-top:3px solid var(--pprl-red);">
+          <div style="font-size:1.5rem; margin-bottom:0.5rem;">🛡️</div>
+          <h5 style="font-size:1rem; font-weight:700; color:#0f172a; margin-bottom:0.35rem;" th:text="${currentLang == 'en' and visionMission.coreValue2TitleEn != null and !visionMission.coreValue2TitleEn.isBlank() ? visionMission.coreValue2TitleEn : visionMission.coreValue2TitleId}">Keselamatan Tanpa Kompromi</h5>
+          <p style="font-size:0.875rem; color:#475569; line-height:1.5; margin:0;" th:text="${currentLang == 'en' and visionMission.coreValue2DescEn != null and !visionMission.coreValue2DescEn.isBlank() ? visionMission.coreValue2DescEn : visionMission.coreValue2DescId}">Menjadikan keselamatan sebagai prioritas tanpa syarat.</p>
+        </div>
+        <div class="vision-card" style="background:#fff; border:1px solid var(--slate-200); border-radius:10px; padding:1.25rem 1.5rem; box-shadow:var(--shadow-sm); border-top:3px solid var(--pprl-green-forest);">
+          <div style="font-size:1.5rem; margin-bottom:0.5rem;">⚙️</div>
+          <h5 style="font-size:1rem; font-weight:700; color:#0f172a; margin-bottom:0.35rem;" th:text="${currentLang == 'en' and visionMission.coreValue3TitleEn != null and !visionMission.coreValue3TitleEn.isBlank() ? visionMission.coreValue3TitleEn : visionMission.coreValue3TitleId}">Keunggulan Operasi</h5>
+          <p style="font-size:0.875rem; color:#475569; line-height:1.5; margin:0;" th:text="${currentLang == 'en' and visionMission.coreValue3DescEn != null and !visionMission.coreValue3DescEn.isBlank() ? visionMission.coreValue3DescEn : visionMission.coreValue3DescId}">Pemberdayaan potensi lokal dan efisiensi lifting.</p>
         </div>
       </div>
 

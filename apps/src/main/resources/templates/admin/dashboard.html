@@ -51,7 +51,7 @@
           <div class="stat-icon icon-green">📰</div>
           <div class="stat-content">
             <div class="stat-value" th:text="${totalNews}">3</div>
-            <div class="stat-label">Artikel Berita Terpublikasi</div>
+            <div class="stat-label">Berita & Media Terpublikasi</div>
           </div>
         </div>
 
@@ -83,7 +83,7 @@
           <div class="stat-icon icon-slate">🗺️</div>
           <div class="stat-content">
             <div class="stat-value" th:text="${totalFacilities}">3</div>
-            <div class="stat-label">Fasilitas & Peta Operasi</div>
+            <div class="stat-label">Fasilitas & Lapangan Produksi</div>
           </div>
         </div>
       </div>
@@ -113,6 +113,54 @@
 
       <!-- HSE, Leadership, and Facilities Quick Management Row -->
       <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(280px, 1fr)); gap:1.5rem; margin-bottom:2rem;">
+
+        <!-- Siapa Kami Quick Card -->
+        <div class="card" style="margin-bottom:0;">
+          <div class="card-header">
+            <div>
+              <h2 class="card-title">Siapa Kami</h2>
+              <span style="font-size:0.8rem; color:#64748b;">Narasi & Keunggulan Korporasi</span>
+            </div>
+            <a th:href="@{/admin/about}" class="btn-secondary btn-sm">
+              <span>Kelola</span>
+              <span>→</span>
+            </a>
+          </div>
+          <div class="card-body" style="padding:1.25rem 1.75rem;">
+            <p style="font-size:0.875rem; color:#475569; line-height:1.5; margin-bottom:1rem;">
+              Kustomisasi profil kemitraan KKKS SKK Migas, narasi eksplorasi Blok Pasir, poin GCG, dan foto banner beranda.
+            </p>
+            <div style="display:flex; gap:0.5rem; flex-wrap:wrap;">
+              <span class="badge badge-published">🏢 Profil KKKS</span>
+              <span class="badge badge-published">⚖️ GCG</span>
+              <span class="badge badge-published">📸 Banner Beranda</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Visi, Misi & Nilai Inti Quick Card -->
+        <div class="card" style="margin-bottom:0;">
+          <div class="card-header">
+            <div>
+              <h2 class="card-title">Visi, Misi & Nilai Inti</h2>
+              <span style="font-size:0.8rem; color:#64748b;">Arah Strategis & Budaya</span>
+            </div>
+            <a th:href="@{/admin/vision-mission}" class="btn-secondary btn-sm">
+              <span>Kelola</span>
+              <span>→</span>
+            </a>
+          </div>
+          <div class="card-body" style="padding:1.25rem 1.75rem;">
+            <p style="font-size:0.875rem; color:#475569; line-height:1.5; margin-bottom:1rem;">
+              Kustomisasi pernyataan visi jangka panjang, misi hulu migas, serta 3 pilar nilai inti (Integrity, Safety, Excellence).
+            </p>
+            <div style="display:flex; gap:0.5rem; flex-wrap:wrap;">
+              <span class="badge badge-published">🎯 Visi Kami</span>
+              <span class="badge badge-published">🚀 Misi Kami</span>
+              <span class="badge badge-published">💎 Core Values</span>
+            </div>
+          </div>
+        </div>
         
         <!-- HSE Card -->
         <div class="card" style="margin-bottom:0;">
@@ -166,11 +214,11 @@
         <div class="card" style="margin-bottom:0;">
           <div class="card-header">
             <div>
-              <h2 class="card-title">Fasilitas & Peta Operasi</h2>
+              <h2 class="card-title">Fasilitas & Lapangan Produksi</h2>
               <span style="font-size:0.8rem; color:#64748b;" th:text="${totalFacilities} + ' Fasilitas / Wilayah Kerja'">3 Lokasi</span>
             </div>
             <a th:href="@{/admin/facilities}" class="btn-secondary btn-sm">
-              <span>Kelola Peta</span>
+              <span>Kelola Lapangan</span>
               <span>→</span>
             </a>
           </div>

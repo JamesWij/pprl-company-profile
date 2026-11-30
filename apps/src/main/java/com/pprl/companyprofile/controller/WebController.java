@@ -3,7 +3,9 @@ package com.pprl.companyprofile.controller;
 import com.pprl.companyprofile.dto.ContactFormDto;
 import com.pprl.companyprofile.model.ContactInquiry;
 import com.pprl.companyprofile.model.NewsArticle;
+import com.pprl.companyprofile.service.CompanyAboutService;
 import com.pprl.companyprofile.service.CompanyMetricService;
+import com.pprl.companyprofile.service.CompanyVisionMissionService;
 import com.pprl.companyprofile.service.ContactInquiryService;
 import com.pprl.companyprofile.service.HsePillarService;
 import com.pprl.companyprofile.service.LeadershipService;
@@ -28,25 +30,33 @@ public class WebController {
     private final LeadershipService leadershipService;
     private final HsePillarService hsePillarService;
     private final OperationalFacilityService facilityService;
+    private final CompanyAboutService aboutService;
+    private final CompanyVisionMissionService visionMissionService;
 
     public WebController(NewsArticleService newsService,
                          CompanyMetricService metricService,
                          ContactInquiryService inquiryService,
                          LeadershipService leadershipService,
                          HsePillarService hsePillarService,
-                         OperationalFacilityService facilityService) {
+                         OperationalFacilityService facilityService,
+                         CompanyAboutService aboutService,
+                         CompanyVisionMissionService visionMissionService) {
         this.newsService = newsService;
         this.metricService = metricService;
         this.inquiryService = inquiryService;
         this.leadershipService = leadershipService;
         this.hsePillarService = hsePillarService;
         this.facilityService = facilityService;
+        this.aboutService = aboutService;
+        this.visionMissionService = visionMissionService;
     }
 
     @GetMapping({"/", "/index"})
     public String index(Model model) {
         Locale currentLocale = LocaleContextHolder.getLocale();
         model.addAttribute("currentLang", currentLocale.getLanguage());
+        model.addAttribute("about", aboutService.getOrCreate());
+        model.addAttribute("visionMission", visionMissionService.getOrCreate());
         model.addAttribute("metrics", metricService.getAllMetrics());
         model.addAttribute("latestNews", newsService.getTop3PublishedNews());
         model.addAttribute("leaders", leadershipService.getActiveLeaders());

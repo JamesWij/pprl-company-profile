@@ -10,6 +10,8 @@ import com.pprl.companyprofile.repository.HsePillarRepository;
 import com.pprl.companyprofile.repository.LeadershipRepository;
 import com.pprl.companyprofile.repository.NewsArticleRepository;
 import com.pprl.companyprofile.repository.UserRepository;
+import com.pprl.companyprofile.service.CompanyAboutService;
+import com.pprl.companyprofile.service.CompanyVisionMissionService;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.boot.CommandLineRunner;
 import org.springframework.security.crypto.password.PasswordEncoder;
@@ -29,6 +31,8 @@ public class DataInitializer implements CommandLineRunner {
     private final LeadershipRepository leadershipRepository;
     private final HsePillarRepository hsePillarRepository;
     private final OperationalFacilityRepository facilityRepository;
+    private final CompanyAboutService aboutService;
+    private final CompanyVisionMissionService visionMissionService;
     private final PasswordEncoder passwordEncoder;
 
     @Value("${pprl.admin.initial-username:admin}")
@@ -46,6 +50,8 @@ public class DataInitializer implements CommandLineRunner {
                            LeadershipRepository leadershipRepository,
                            HsePillarRepository hsePillarRepository,
                            OperationalFacilityRepository facilityRepository,
+                           CompanyAboutService aboutService,
+                           CompanyVisionMissionService visionMissionService,
                            PasswordEncoder passwordEncoder) {
         this.userRepository = userRepository;
         this.metricRepository = metricRepository;
@@ -53,6 +59,8 @@ public class DataInitializer implements CommandLineRunner {
         this.leadershipRepository = leadershipRepository;
         this.hsePillarRepository = hsePillarRepository;
         this.facilityRepository = facilityRepository;
+        this.aboutService = aboutService;
+        this.visionMissionService = visionMissionService;
         this.passwordEncoder = passwordEncoder;
     }
 
@@ -279,5 +287,12 @@ public class DataInitializer implements CommandLineRunner {
 
             System.out.println(">>> Initialized 3 Operational Facilities with Google Maps Embed");
         }
+
+        // 7. Initialize Siapa Kami & Visi Misi if empty
+        aboutService.getOrCreate();
+        System.out.println(">>> Initialized Siapa Kami (About Us) Content");
+
+        visionMissionService.getOrCreate();
+        System.out.println(">>> Initialized Visi, Misi & Nilai Inti Content");
     }
 }

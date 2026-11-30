@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Visi, Misi & Nilai Inti | PPRL Admin CMS</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Outfit:wght@600;700;800&display=swap"
+    rel="stylesheet">
+
+  <link rel="stylesheet" th:href="@{/css/admin.css}" href="/css/admin.css">
+  <link rel="icon" type="image/png" th:href="@{/assets/logo_cropped.png}">
+</head>
+
+<body>
+
+  <!-- Sidebar -->
+  <aside th:replace="~{fragments/admin-sidebar :: sidebar('vision-mission')}"></aside>
+
+  <!-- Main Content Area -->
+  <main class="admin-main">
+
+    <!-- Top Bar -->
+    <header class="admin-topbar">
+      <div class="topbar-title-group">
+        <button type="button" class="admin-mobile-toggle" onclick="openAdminSidebar()" aria-label="Buka Menu Navigasi">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><line x1="3" y1="6" x2="21" y2="6"></line><line x1="3" y1="12" x2="21" y2="12"></line><line x1="3" y1="18" x2="21" y2="18"></line></svg>
+        </button>
+        <div class="topbar-title-wrapper">
+          <h1 class="page-title">Visi, Misi & Nilai Inti</h1>
+          <p class="page-subtitle">Kustomisasi pernyataan visi masa depan, misi operasional, dan nilai budaya korporat</p>
+        </div>
+      </div>
+
+      <div class="topbar-actions">
+        <a th:href="@{/#vision}" target="_blank" class="btn-secondary">
+          <span>Lihat di Beranda ↗</span>
+        </a>
+      </div>
+    </header>
+
+    <div class="admin-content">
+
+      <!-- Flash Feedback Messages -->
+      <div th:if="${successMessage}" class="alert-box alert-success"
+        style="padding:0.85rem 1.25rem; border-radius:10px; background:#dcfce7; border:1px solid #86efac; color:#15803d; margin-bottom:1.5rem; font-weight:600; display:flex; align-items:center; gap:0.5rem;">
+        ✓ <span th:text="${successMessage}"></span>
+      </div>
+      <div th:if="${errorMessage}" class="alert-box alert-error"
+        style="padding:0.85rem 1.25rem; border-radius:10px; background:#fee2e2; border:1px solid #fca5a5; color:#b91c1c; margin-bottom:1.5rem; font-weight:600; display:flex; align-items:center; gap:0.5rem;">
+        ⚠ <span th:text="${errorMessage}"></span>
+      </div>
+
+      <form th:action="@{/admin/vision-mission}" th:object="${visionMission}" method="post" class="form-grid-layout" style="display:grid; grid-template-columns: 2fr 1fr; gap:1.75rem;">
+        <input type="hidden" th:if="${_csrf != null}" th:name="${_csrf.parameterName}" th:value="${_csrf.token}" />
+        <input type="hidden" th:field="*{id}" />
+
+        <!-- Kolom Kiri: Form Utama Visi, Misi, dan Core Values -->
+        <div style="display:flex; flex-direction:column; gap:1.5rem;">
+
+          <!-- Kartu Visi Kami -->
+          <div class="card" style="padding:1.75rem; background:#fff; border-radius:12px; border:1px solid var(--slate-200); box-shadow:var(--shadow-sm);">
+            <div style="display:flex; align-items:center; gap:0.5rem; margin-bottom:1.25rem; border-bottom:1px solid var(--slate-100); padding-bottom:0.75rem;">
+              <span style="font-size:1.3rem;">🎯</span>
+              <h3 style="font-size:1.15rem; font-weight:700; color:#0f172a; margin:0;">Pernyataan Visi (Vision)</h3>
+            </div>
+
+            <div style="display:grid; grid-template-columns: 1fr 1fr; gap:1rem; margin-bottom:1rem;">
+              <div class="form-group">
+                <label style="display:block; font-weight:600; font-size:0.85rem; color:#334155; margin-bottom:0.35rem;">Judul Visi (Bahasa Indonesia)</label>
+                <input type="text" th:field="*{visionTitleId}" required class="form-control" style="width:100%; padding:0.65rem 0.85rem; border:1px solid #cbd5e1; border-radius:6px;" placeholder="Visi Kami">
+              </div>
+              <div class="form-group">
+                <label style="display:block; font-weight:600; font-size:0.85rem; color:#334155; margin-bottom:0.35rem;">Vision Title (English)</label>
+                <input type="text" th:field="*{visionTitleEn}" class="form-control" style="width:100%; padding:0.65rem 0.85rem; border:1px solid #cbd5e1; border-radius:6px;" placeholder="Our Vision">
+              </div>
+            </div>
+
+            <div class="form-group" style="margin-bottom:1rem;">
+              <label style="display:block; font-weight:600; font-size:0.85rem; color:#334155; margin-bottom:0.35rem;">Uraian Visi Kami (Bahasa Indonesia)</label>
+              <textarea th:field="*{visionDescId}" rows="3" required class="form-control" style="width:100%; padding:0.65rem 0.85rem; border:1px solid #cbd5e1; border-radius:6px; font-family:inherit;" placeholder="Tuliskan komitmen visi jangka panjang..."></textarea>
+            </div>
+
+            <div class="form-group" style="margin-bottom:0;">
+              <label style="display:block; font-weight:600; font-size:0.85rem; color:#334155; margin-bottom:0.35rem;">Vision Statement (English)</label>
+              <textarea th:field="*{visionDescEn}" rows="3" class="form-control" style="width:100%; padding:0.65rem 0.85rem; border:1px solid #cbd5e1; border-radius:6px; font-family:inherit;" placeholder="Write English vision statement..."></textarea>
+            </div>
+          </div>
+
+          <!-- Kartu Misi Kami -->
+          <div class="card" style="padding:1.75rem; background:#fff; border-radius:12px; border:1px solid var(--slate-200); box-shadow:var(--shadow-sm); border-top:4px solid var(--pprl-red);">
+            <div style="display:flex; align-items:center; gap:0.5rem; margin-bottom:1.25rem; border-bottom:1px solid var(--slate-100); padding-bottom:0.75rem;">
+              <span style="font-size:1.3rem;">🚀</span>
+              <h3 style="font-size:1.15rem; font-weight:700; color:#0f172a; margin:0;">Pernyataan Misi (Mission)</h3>
+            </div>
+
+            <div style="display:grid; grid-template-columns: 1fr 1fr; gap:1rem; margin-bottom:1rem;">
+              <div class="form-group">
+                <label style="display:block; font-weight:600; font-size:0.85rem; color:#334155; margin-bottom:0.35rem;">Judul Misi (Bahasa Indonesia)</label>
+                <input type="text" th:field="*{missionTitleId}" required class="form-control" style="width:100%; padding:0.65rem 0.85rem; border:1px solid #cbd5e1; border-radius:6px;" placeholder="Misi Kami">
+              </div>
+              <div class="form-group">
+                <label style="display:block; font-weight:600; font-size:0.85rem; color:#334155; margin-bottom:0.35rem;">Mission Title (English)</label>
+                <input type="text" th:field="*{missionTitleEn}" class="form-control" style="width:100%; padding:0.65rem 0.85rem; border:1px solid #cbd5e1; border-radius:6px;" placeholder="Our Mission">
+              </div>
+            </div>
+
+            <div class="form-group" style="margin-bottom:1rem;">
+              <label style="display:block; font-weight:600; font-size:0.85rem; color:#334155; margin-bottom:0.35rem;">Uraian Misi Kami (Bahasa Indonesia)</label>
+              <textarea th:field="*{missionDescId}" rows="3" required class="form-control" style="width:100%; padding:0.65rem 0.85rem; border:1px solid #cbd5e1; border-radius:6px; font-family:inherit;" placeholder="Tuliskan misi operasional..."></textarea>
+            </div>
+
+            <div class="form-group" style="margin-bottom:0;">
+              <label style="display:block; font-weight:600; font-size:0.85rem; color:#334155; margin-bottom:0.35rem;">Mission Statement (English)</label>
+              <textarea th:field="*{missionDescEn}" rows="3" class="form-control" style="width:100%; padding:0.65rem 0.85rem; border:1px solid #cbd5e1; border-radius:6px; font-family:inherit;" placeholder="Write English mission statement..."></textarea>
+            </div>
+          </div>
+
+          <!-- Kartu Nilai-Nilai Inti (Core Values) -->
+          <div class="card" style="padding:1.75rem; background:#fff; border-radius:12px; border:1px solid var(--slate-200); box-shadow:var(--shadow-sm);">
+            <div style="display:flex; align-items:center; gap:0.5rem; margin-bottom:1.25rem; border-bottom:1px solid var(--slate-100); padding-bottom:0.75rem;">
+              <span style="font-size:1.3rem;">💎</span>
+              <h3 style="font-size:1.15rem; font-weight:700; color:#0f172a; margin:0;">Nilai-Nilai Inti Korporasi (Core Values)</h3>
+            </div>
+
+            <!-- Nilai 1 -->
+            <div style="background:#f8fafc; padding:1.25rem; border-radius:8px; border:1px solid #e2e8f0; margin-bottom:1.25rem;">
+              <h4 style="font-size:0.95rem; font-weight:700; color:#1e293b; margin-top:0; margin-bottom:0.75rem;">Pilar Nilai 1 (Integritas / Integrity)</h4>
+              <div style="display:grid; grid-template-columns: 1fr 1fr; gap:0.75rem; margin-bottom:0.75rem;">
+                <div>
+                  <label style="display:block; font-size:0.8rem; font-weight:600; color:#475569; margin-bottom:0.25rem;">Judul Nilai 1 (ID)</label>
+                  <input type="text" th:field="*{coreValue1TitleId}" class="form-control" style="width:100%; padding:0.5rem 0.75rem; border:1px solid #cbd5e1; border-radius:6px;">
+                </div>
+                <div>
+                  <label style="display:block; font-size:0.8rem; font-weight:600; color:#475569; margin-bottom:0.25rem;">Title 1 (EN)</label>
+                  <input type="text" th:field="*{coreValue1TitleEn}" class="form-control" style="width:100%; padding:0.5rem 0.75rem; border:1px solid #cbd5e1; border-radius:6px;">
+                </div>
+              </div>
+              <div style="display:grid; grid-template-columns: 1fr 1fr; gap:0.75rem;">
+                <div>
+                  <label style="display:block; font-size:0.8rem; font-weight:600; color:#475569; margin-bottom:0.25rem;">Deskripsi Nilai 1 (ID)</label>
+                  <textarea th:field="*{coreValue1DescId}" rows="2" class="form-control" style="width:100%; padding:0.5rem 0.75rem; border:1px solid #cbd5e1; border-radius:6px; font-family:inherit; font-size:0.85rem;"></textarea>
+                </div>
+                <div>
+                  <label style="display:block; font-size:0.8rem; font-weight:600; color:#475569; margin-bottom:0.25rem;">Description 1 (EN)</label>
+                  <textarea th:field="*{coreValue1DescEn}" rows="2" class="form-control" style="width:100%; padding:0.5rem 0.75rem; border:1px solid #cbd5e1; border-radius:6px; font-family:inherit; font-size:0.85rem;"></textarea>
+                </div>
+              </div>
+            </div>
+
+            <!-- Nilai 2 -->
+            <div style="background:#f8fafc; padding:1.25rem; border-radius:8px; border:1px solid #e2e8f0; margin-bottom:1.25rem;">
+              <h4 style="font-size:0.95rem; font-weight:700; color:#1e293b; margin-top:0; margin-bottom:0.75rem;">Pilar Nilai 2 (Keselamatan / Safety)</h4>
+              <div style="display:grid; grid-template-columns: 1fr 1fr; gap:0.75rem; margin-bottom:0.75rem;">
+                <div>
+                  <label style="display:block; font-size:0.8rem; font-weight:600; color:#475569; margin-bottom:0.25rem;">Judul Nilai 2 (ID)</label>
+                  <input type="text" th:field="*{coreValue2TitleId}" class="form-control" style="width:100%; padding:0.5rem 0.75rem; border:1px solid #cbd5e1; border-radius:6px;">
+                </div>
+                <div>
+                  <label style="display:block; font-size:0.8rem; font-weight:600; color:#475569; margin-bottom:0.25rem;">Title 2 (EN)</label>
+                  <input type="text" th:field="*{coreValue2TitleEn}" class="form-control" style="width:100%; padding:0.5rem 0.75rem; border:1px solid #cbd5e1; border-radius:6px;">
+                </div>
+              </div>
+              <div style="display:grid; grid-template-columns: 1fr 1fr; gap:0.75rem;">
+                <div>
+                  <label style="display:block; font-size:0.8rem; font-weight:600; color:#475569; margin-bottom:0.25rem;">Deskripsi Nilai 2 (ID)</label>
+                  <textarea th:field="*{coreValue2DescId}" rows="2" class="form-control" style="width:100%; padding:0.5rem 0.75rem; border:1px solid #cbd5e1; border-radius:6px; font-family:inherit; font-size:0.85rem;"></textarea>
+                </div>
+                <div>
+                  <label style="display:block; font-size:0.8rem; font-weight:600; color:#475569; margin-bottom:0.25rem;">Description 2 (EN)</label>
+                  <textarea th:field="*{coreValue2DescEn}" rows="2" class="form-control" style="width:100%; padding:0.5rem 0.75rem; border:1px solid #cbd5e1; border-radius:6px; font-family:inherit; font-size:0.85rem;"></textarea>
+                </div>
+              </div>
+            </div>
+
+            <!-- Nilai 3 -->
+            <div style="background:#f8fafc; padding:1.25rem; border-radius:8px; border:1px solid #e2e8f0;">
+              <h4 style="font-size:0.95rem; font-weight:700; color:#1e293b; margin-top:0; margin-bottom:0.75rem;">Pilar Nilai 3 (Keunggulan / Excellence)</h4>
+              <div style="display:grid; grid-template-columns: 1fr 1fr; gap:0.75rem; margin-bottom:0.75rem;">
+                <div>
+                  <label style="display:block; font-size:0.8rem; font-weight:600; color:#475569; margin-bottom:0.25rem;">Judul Nilai 3 (ID)</label>
+                  <input type="text" th:field="*{coreValue3TitleId}" class="form-control" style="width:100%; padding:0.5rem 0.75rem; border:1px solid #cbd5e1; border-radius:6px;">
+                </div>
+                <div>
+                  <label style="display:block; font-size:0.8rem; font-weight:600; color:#475569; margin-bottom:0.25rem;">Title 3 (EN)</label>
+                  <input type="text" th:field="*{coreValue3TitleEn}" class="form-control" style="width:100%; padding:0.5rem 0.75rem; border:1px solid #cbd5e1; border-radius:6px;">
+                </div>
+              </div>
+              <div style="display:grid; grid-template-columns: 1fr 1fr; gap:0.75rem;">
+                <div>
+                  <label style="display:block; font-size:0.8rem; font-weight:600; color:#475569; margin-bottom:0.25rem;">Deskripsi Nilai 3 (ID)</label>
+                  <textarea th:field="*{coreValue3DescId}" rows="2" class="form-control" style="width:100%; padding:0.5rem 0.75rem; border:1px solid #cbd5e1; border-radius:6px; font-family:inherit; font-size:0.85rem;"></textarea>
+                </div>
+                <div>
+                  <label style="display:block; font-size:0.8rem; font-weight:600; color:#475569; margin-bottom:0.25rem;">Description 3 (EN)</label>
+                  <textarea th:field="*{coreValue3DescEn}" rows="2" class="form-control" style="width:100%; padding:0.5rem 0.75rem; border:1px solid #cbd5e1; border-radius:6px; font-family:inherit; font-size:0.85rem;"></textarea>
+                </div>
+              </div>
+            </div>
+
+          </div>
+        </div>
+
+        <!-- Kolom Kanan: Tombol Simpan Sticky -->
+        <div style="display:flex; flex-direction:column; gap:1.5rem;">
+          <div class="card" style="padding:1.5rem; background:#fff; border-radius:12px; border:1px solid var(--slate-200); box-shadow:var(--shadow-sm); position:sticky; top:1.5rem;">
+            <h3 style="font-size:1.05rem; font-weight:700; color:#0f172a; margin-top:0; margin-bottom:0.75rem;">Aksi Publikasi</h3>
+            <p style="color:#64748b; font-size:0.85rem; line-height:1.5; margin-bottom:1.25rem;">
+              Perubahan pada Visi, Misi, dan Nilai Inti akan langsung diterapkan secara otomatis di kartu landing page publik.
+            </p>
+            <button type="submit" class="btn-primary" style="width:100%; justify-content:center; padding:0.85rem 1.25rem; font-size:1rem; font-weight:700;">
+              <span>💾 Simpan Visi & Misi</span>
+            </button>
+          </div>
+        </div>
+      </form>
+
+    </div>
+  </main>
+
+  <script th:src="@{/js/admin.js}" src="/js/admin.js"></script>
+</body>
+
+</html>
