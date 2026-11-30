@@ -1,17 +1,21 @@
 <!DOCTYPE html>
 <html xmlns:th="http://www.thymeleaf.org">
+
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Kelola Berita & Media | PPRL Admin CMS</title>
-  
+
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Outfit:wght@600;700;800&display=swap" rel="stylesheet">
-  
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Outfit:wght@600;700;800&display=swap"
+    rel="stylesheet">
+
   <link rel="stylesheet" th:href="@{/css/admin.css}" href="/css/admin.css">
   <link rel="icon" type="image/png" th:href="@{/assets/logo_cropped.png}">
 </head>
+
 <body>
 
   <!-- Sidebar -->
@@ -19,33 +23,41 @@
 
   <!-- Main Content Area -->
   <main class="admin-main">
-    
+
     <!-- Top Bar -->
     <header class="admin-topbar">
-      <div class="topbar-title-group">
-        <button type="button" class="admin-mobile-toggle" onclick="openAdminSidebar()" aria-label="Buka Menu Navigasi">
-          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><line x1="3" y1="6" x2="21" y2="6"></line><line x1="3" y1="12" x2="21" y2="12"></line><line x1="3" y1="18" x2="21" y2="18"></line></svg>
-        </button>
-        <div class="topbar-title-wrapper">
-          <h1 class="page-title">Berita & Media Korporat</h1>
-          <p class="page-subtitle">Publikasi dan kelola siaran pers, pembaruan operasional, dan artikel ESG</p>
+        <div class="topbar-title-group">
+          <button type="button" class="admin-mobile-toggle" onclick="openAdminSidebar()"
+            aria-label="Buka Menu Navigasi">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"
+              stroke-linecap="round">
+              <line x1="3" y1="6" x2="21" y2="6"></line>
+              <line x1="3" y1="12" x2="21" y2="12"></line>
+              <line x1="3" y1="18" x2="21" y2="18"></line>
+            </svg>
+          </button>
+          <div class="topbar-title-wrapper">
+            <h1 class="page-title">Berita & Media Korporat</h1>
+            <p class="page-subtitle">Publikasi dan kelola siaran pers, pembaruan operasional, dan artikel ESG</p>
+          </div>
         </div>
-      </div>
 
-      <div class="topbar-actions">
-        <a th:href="@{/admin/news/new}" class="btn-primary" style="text-decoration:none;">
-          <span>+ Tulis Berita Baru</span>
-        </a>
-      </div>
+        <div class="topbar-actions">
+          <a th:href="@{/admin/news/new}" class="btn-primary" style="text-decoration:none;">
+            <span>+ Tulis Berita Baru</span>
+          </a>
+        </div>
     </header>
 
     <div class="admin-content">
 
       <!-- Flash Feedback Messages -->
-      <div th:if="${successMessage}" class="alert-box alert-success" style="padding:0.75rem 1rem; border-radius:8px; background:#dcfce7; border:1px solid #86efac; color:#15803d; margin-bottom:1.5rem; font-weight:600;">
+      <div th:if="${successMessage}" class="alert-box alert-success"
+        style="padding:0.75rem 1rem; border-radius:8px; background:#dcfce7; border:1px solid #86efac; color:#15803d; margin-bottom:1.5rem; font-weight:600;">
         ✓ <span th:text="${successMessage}"></span>
       </div>
-      <div th:if="${errorMessage}" class="alert-box alert-error" style="padding:0.75rem 1rem; border-radius:8px; background:#fee2e2; border:1px solid #fca5a5; color:#b91c1c; margin-bottom:1.5rem; font-weight:600;">
+      <div th:if="${errorMessage}" class="alert-box alert-error"
+        style="padding:0.75rem 1rem; border-radius:8px; background:#fee2e2; border:1px solid #fca5a5; color:#b91c1c; margin-bottom:1.5rem; font-weight:600;">
         ⚠ <span th:text="${errorMessage}"></span>
       </div>
 
@@ -53,66 +65,71 @@
       <div class="card">
         <div class="card-header">
           <h2 class="card-title">Daftar Semua Artikel</h2>
-          <span style="font-size:0.85rem; color:#64748b;" th:text="${articles.size()} + ' Total Artikel'">3 Total Artikel</span>
+          <span style="font-size:0.85rem; color:#64748b;" th:text="${articles.size()} + ' Total Artikel'">3 Total
+            Artikel</span>
         </div>
         <div class="card-body p-0">
           <div class="table-responsive">
             <table class="admin-table news-table">
-            <thead>
-              <tr>
-                <th style="width:70px;">Media</th>
-                <th>Judul Artikel (ID / EN)</th>
-                <th>Kategori</th>
-                <th>Tanggal Rilis</th>
-                <th>Status</th>
-                <th style="text-align:right;">Aksi</th>
-              </tr>
-            </thead>
-            <tbody>
-              <tr th:if="${articles.empty}">
-                <td colspan="6" style="text-align:center; padding:2rem; color:#94a3b8;">
-                  Belum ada artikel berita. Klik tombol "+ Tulis Berita Baru" untuk menambahkan.
-                </td>
-              </tr>
-              <tr th:each="a : ${articles}">
-                <td>
-                  <img th:src="@{${a.imageUrl}}" src="/assets/hero_facility.jpg" 
-                       style="width:56px; height:40px; object-fit:cover; border-radius:6px; border:1px solid #e2e8f0;">
-                </td>
-                <td>
-                  <div style="font-weight:700; color:#0f172a; font-size:0.95rem; margin-bottom:0.2rem;" th:text="${a.titleId}">
-                    Judul Bahasa Indonesia
-                  </div>
-                  <div style="font-size:0.8rem; color:#64748b; font-style:italic;" th:text="${a.titleEn}">
-                    English Title
-                  </div>
-                </td>
-                <td>
-                  <span class="badge" 
-                        th:classappend="${a.category == 'Operasional'} ? 'badge-draft' : 'badge-published'"
-                        th:text="${a.category}">Operasional</span>
-                </td>
-                <td style="font-size:0.85rem; color:#475569;" th:text="${#temporals.format(a.publishedDate, 'dd MMM yyyy')}">
-                  14 Okt 2026
-                </td>
-                <td>
-                  <span th:if="${a.published}" class="badge badge-published">● Tayang</span>
-                  <span th:unless="${a.published}" class="badge badge-draft">○ Draf</span>
-                </td>
-                <td style="text-align:right; white-space:nowrap;">
-                  <a th:href="@{/admin/news/edit/{id}(id=${a.id})}" class="btn-secondary" style="padding:0.35rem 0.65rem; font-size:0.8rem; text-decoration:none; margin-right:0.4rem;">
-                    Edit
-                  </a>
-                  <form th:action="@{/admin/news/delete/{id}(id=${a.id})}" method="post" style="display:inline-block;"
-                        onsubmit="return confirm('Apakah Anda yakin ingin menghapus artikel ini? Tindakan tidak dapat dibatalkan.');">
-                    <button type="submit" class="btn-danger" style="padding:0.35rem 0.65rem; font-size:0.8rem; cursor:pointer;">
-                      Hapus
-                    </button>
-                  </form>
-                </td>
-              </tr>
-            </tbody>
-          </table>
+              <thead>
+                <tr>
+                  <th style="width:70px;">Media</th>
+                  <th>Judul Artikel (ID / EN)</th>
+                  <th>Kategori</th>
+                  <th>Tanggal Rilis</th>
+                  <th>Status</th>
+                  <th style="text-align:right;">Aksi</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr th:if="${articles.empty}">
+                  <td colspan="6" style="text-align:center; padding:2rem; color:#94a3b8;">
+                    Belum ada artikel berita. Klik tombol "+ Tulis Berita Baru" untuk menambahkan.
+                  </td>
+                </tr>
+                <tr th:each="a : ${articles}">
+                  <td>
+                    <img th:src="@{${a.imageUrl}}" src="/assets/hero_facility.jpg"
+                      style="width:56px; height:40px; object-fit:cover; border-radius:6px; border:1px solid #e2e8f0;">
+                  </td>
+                  <td>
+                    <div style="font-weight:700; color:#0f172a; font-size:0.95rem; margin-bottom:0.2rem;"
+                      th:text="${a.titleId}">
+                      Judul Bahasa Indonesia
+                    </div>
+                    <div style="font-size:0.8rem; color:#64748b; font-style:italic;" th:text="${a.titleEn}">
+                      English Title
+                    </div>
+                  </td>
+                  <td>
+                    <span class="badge"
+                      th:classappend="${a.category == 'Operasional'} ? 'badge-draft' : 'badge-published'"
+                      th:text="${a.category}">Operasional</span>
+                  </td>
+                  <td style="font-size:0.85rem; color:#475569;"
+                    th:text="${#temporals.format(a.publishedDate, 'dd MMM yyyy')}">
+                    14 Okt 2026
+                  </td>
+                  <td>
+                    <span th:if="${a.published}" class="badge badge-published">● Tayang</span>
+                    <span th:unless="${a.published}" class="badge badge-draft">○ Draf</span>
+                  </td>
+                  <td style="text-align:right; white-space:nowrap;">
+                    <a th:href="@{/admin/news/edit/{id}(id=${a.id})}" class="btn-secondary"
+                      style="padding:0.35rem 0.65rem; font-size:0.8rem; text-decoration:none; margin-right:0.4rem;">
+                      Edit
+                    </a>
+                    <form th:action="@{/admin/news/delete/{id}(id=${a.id})}" method="post" style="display:inline-block;"
+                      onsubmit="return confirm('Apakah Anda yakin ingin menghapus artikel ini? Tindakan tidak dapat dibatalkan.');">
+                      <button type="submit" class="btn-danger"
+                        style="padding:0.35rem 0.65rem; font-size:0.8rem; cursor:pointer;">
+                        Hapus
+                      </button>
+                    </form>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
           </div>
         </div>
       </div>
@@ -121,4 +138,5 @@
   </main>
 
 </body>
+
 </html>

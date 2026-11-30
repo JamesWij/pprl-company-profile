@@ -25,6 +25,12 @@ apps/uploads/*
 # Cloudflare binary executable
 bin/cloudflared
 
+# Personal credentials / notes
+doc/
+*.key
+*.token
+credentials*
+
 # Logs
 *.log
 logs/

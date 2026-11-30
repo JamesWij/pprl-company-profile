@@ -18,19 +18,19 @@ RUN mvn clean package -DskipTests
 FROM eclipse-temurin:21-jre-alpine
 WORKDIR /app
 
-# Create non-privileged user and persistent dirs
-RUN addgroup -S pprl && adduser -S pprl -G pprl && \
+# Create non-privileged user (UID 1000 for Hugging Face Spaces & standard cloud containers)
+RUN adduser -u 1000 -D pprl && \
     mkdir -p /app/data /app/uploads && \
-    chown -R pprl:pprl /app
+    chown -R 1000:1000 /app
 
-USER pprl
+USER 1000
 
 # Copy built JAR from builder stage
 COPY --from=builder /workspace/target/company-profile-*.jar app.jar
 
-ENV PORT=8080
+ENV PORT=7860
 ENV PPRL_UPLOAD_DIR=/app/uploads
 
-EXPOSE 8080
+EXPOSE 7860
 
 ENTRYPOINT ["java", "-Djava.security.egd=file:/dev/./urandom", "-jar", "app.jar"]

@@ -1,17 +1,21 @@
 <!DOCTYPE html>
 <html xmlns:th="http://www.thymeleaf.org">
+
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Pita Metrik Operasi | PPRL Admin CMS</title>
-  
+
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Outfit:wght@600;700;800&display=swap" rel="stylesheet">
-  
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Outfit:wght@600;700;800&display=swap"
+    rel="stylesheet">
+
   <link rel="stylesheet" th:href="@{/css/admin.css}" href="/css/admin.css">
   <link rel="icon" type="image/png" th:href="@{/assets/logo_cropped.png}">
 </head>
+
 <body>
 
   <!-- Sidebar -->
@@ -19,7 +23,7 @@
 
   <!-- Main Content Area -->
   <main class="admin-main">
-    
+
     <!-- Top Bar -->
     <header class="admin-topbar">
       <div class="topbar-title-group">
@@ -45,13 +49,14 @@
     <div class="admin-content">
 
       <!-- Flash Feedback Messages -->
-      <div th:if="${successMessage}" class="alert-box alert-success" style="padding:0.85rem 1.25rem; border-radius:10px; background:#dcfce7; border:1px solid #86efac; color:#15803d; margin-bottom:1.5rem; font-weight:600; display:flex; align-items:center; gap:0.5rem;">
+      <div th:if="${successMessage}" class="alert-box alert-success"
+        style="padding:0.85rem 1.25rem; border-radius:10px; background:#dcfce7; border:1px solid #86efac; color:#15803d; margin-bottom:1.5rem; font-weight:600; display:flex; align-items:center; gap:0.5rem;">
         ✓ <span th:text="${successMessage}"></span>
       </div>
 
       <!-- Metrics Forms Grid -->
       <div class="metrics-editor-grid">
-        
+
         <div th:each="m : ${metrics}" class="card metric-editor-card">
           <div class="card-header" style="display:flex; justify-content:space-between; align-items:flex-start;">
             <div>
@@ -59,9 +64,13 @@
               <h3 class="card-title" th:text="${m.labelId}">Label ID</h3>
             </div>
             <div style="display:flex; align-items:center; gap:0.5rem;">
-              <span class="badge" th:classappend="${m.colorClass == 'red'} ? 'badge-danger' : 'badge-published'" th:text="${m.colorClass == 'red' ? 'Aksen Merah' : 'Aksen Hijau'}">Warna</span>
-              <form th:action="@{/admin/metrics/delete/{id}(id=${m.id})}" method="post" style="display:inline;" onsubmit="return confirm('Apakah Anda yakin ingin menghapus metrik ini?');">
-                <button type="submit" class="btn-secondary" style="padding:0.25rem 0.5rem; font-size:0.75rem; color:#b91c1c; border-color:#fca5a5;" title="Hapus metrik">
+              <span class="badge" th:classappend="${m.colorClass == 'red'} ? 'badge-danger' : 'badge-published'"
+                th:text="${m.colorClass == 'red' ? 'Aksen Merah' : 'Aksen Hijau'}">Warna</span>
+              <form th:action="@{/admin/metrics/delete/{id}(id=${m.id})}" method="post" style="display:inline;"
+                onsubmit="return confirm('Apakah Anda yakin ingin menghapus metrik ini?');">
+                <button type="submit" class="btn-secondary"
+                  style="padding:0.25rem 0.5rem; font-size:0.75rem; color:#b91c1c; border-color:#fca5a5;"
+                  title="Hapus metrik">
                   Hapus
                 </button>
               </form>
@@ -70,7 +79,7 @@
 
           <div class="card-body">
             <form th:action="@{/admin/metrics/update/{id}(id=${m.id})}" method="post">
-              
+
               <div class="metric-row-3col">
                 <div class="form-group" style="margin-bottom:0;">
                   <label class="form-label">Nilai / Angka *</label>
@@ -120,7 +129,7 @@
       </div>
       <form th:action="@{/admin/metrics/add}" method="post">
         <div class="admin-modal-body" style="display:flex; flex-direction:column; gap:1rem;">
-          
+
           <div style="display:grid; grid-template-columns:1fr 1fr; gap:1rem;">
             <div class="form-group" style="margin-bottom:0;">
               <label class="form-label">Kunci Metrik (Kode Unik) *</label>
@@ -152,12 +161,14 @@
 
           <div class="form-group" style="margin-bottom:0;">
             <label class="form-label">Label Bahasa Indonesia *</label>
-            <input type="text" name="labelId" class="form-input" placeholder="Estimasi Cadangan Gas Alam Terbukti" required>
+            <input type="text" name="labelId" class="form-input" placeholder="Estimasi Cadangan Gas Alam Terbukti"
+              required>
           </div>
 
           <div class="form-group" style="margin-bottom:0;">
             <label class="form-label">Label English *</label>
-            <input type="text" name="labelEn" class="form-input" placeholder="Estimated Proven Natural Gas Reserves" required>
+            <input type="text" name="labelEn" class="form-input" placeholder="Estimated Proven Natural Gas Reserves"
+              required>
           </div>
 
           <div class="form-group" style="margin-bottom:0;">
@@ -185,7 +196,7 @@
       document.getElementById('metricModal').classList.remove('active');
     }
 
-    document.getElementById('metricModal').addEventListener('click', function(e) {
+    document.getElementById('metricModal').addEventListener('click', function (e) {
       if (e.target === this) {
         closeMetricModal();
       }
@@ -193,4 +204,5 @@
   </script>
 
 </body>
+
 </html>
