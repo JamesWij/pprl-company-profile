@@ -17,6 +17,8 @@ target/
 .LSOverride
 
 # Database and uploaded media (keep directories clean)
+data/
+uploads/
 apps/data/*.db
 apps/data/*.trace.db
 apps/data/*.lock.db
